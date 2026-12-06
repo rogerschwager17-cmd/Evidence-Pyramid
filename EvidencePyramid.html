@@ -968,6 +968,7 @@
       selectedStripId: null,
       placements: {},
       inspectionResult: null,
+      flaggedWrongIds: new Set(),
       attemptsByCase: {},
       completedCases: new Set(),
       failedCases: new Set(),
@@ -1214,21 +1215,22 @@
           return `<div class="empty-slot">${esc(msg)}</div>`;
         }
         return list.map(strip => {
-          const isWrong = state.inspectionResult?.incorrectIds?.has(strip.id);
-          const isRight = state.inspectionResult && !isWrong;
+          const isWrong = state.flaggedWrongIds.has(strip.id);
+          const isRight = state.inspectionResult?.passed || (state.flaggedWrongIds.size > 0 && !isWrong);
           const cls = [
             'placed-card',
             isWrong ? 'wrong' : isRight ? 'right' : '',
             !canInteract ? 'locked-card' : '',
           ].filter(Boolean).join(' ');
           let noteHtml = '';
-          if (state.inspectionResult) {
-            const noteText = isWrong
-              ? (zone === 'scrap'
-                ? 'Careful — this is actually a core idea needed in the pyramid!'
-                : 'Not quite — check whether this belongs in a different tier.')
-              : (zone === 'scrap' ? `${strip.reasonTag}: ${strip.feedback}` : strip.feedback);
-            noteHtml = `<div class="feedback-note ${isWrong ? 'wrong' : 'right'}">${esc(noteText)}</div>`;
+          if (isWrong) {
+            const noteText = zone === 'scrap'
+              ? 'Careful — this is actually a core idea needed in the pyramid! Click to remove and fix.'
+              : 'Not quite — check whether this belongs in a different tier. Click to remove and fix.';
+            noteHtml = `<div class="feedback-note wrong">${esc(noteText)}</div>`;
+          } else if (state.inspectionResult?.passed) {
+            const noteText = zone === 'scrap' ? `${strip.reasonTag}: ${strip.feedback}` : strip.feedback;
+            noteHtml = `<div class="feedback-note right">${esc(noteText)}</div>`;
           }
           return `
             <div class="${cls}" onclick="event.stopPropagation(); removeStrip('${esc(strip.id)}')">
@@ -1428,7 +1430,7 @@
               <div class="result-box fail">
                 <strong>${state.inspectionResult.correctCount} of ${totalStrips} strips in the right tier.</strong>
                 <p style="margin:6px 0 0;font-size:13px;">
-                  You have <strong>${attemptsLeft}</strong> tr${attemptsLeft === 1 ? 'y' : 'ies'} remaining on this passage—review the highlighted cards above and adjust carefully.
+                  You have <strong>${attemptsLeft}</strong> tr${attemptsLeft === 1 ? 'y' : 'ies'} remaining on this passage—red cards stay marked until you remove or change that strip.
                 </p>
               </div>
             ` : '')}
@@ -1486,17 +1488,20 @@
       const strips = getOrderedStrips(c);
       const capList = strips.filter(s => state.placements[s.id] === 'capstone');
       const pilList = strips.filter(s => state.placements[s.id] === 'pillars');
+      const stripId = state.selectedStripId;
 
       if (zone === 'capstone' && capList.length >= 1) {
-        delete state.placements[capList[0].id];
-        state.placements[state.selectedStripId] = 'capstone';
+        const replacedId = capList[0].id;
+        delete state.placements[replacedId];
+        state.flaggedWrongIds.delete(replacedId);
+        state.placements[stripId] = 'capstone';
       } else if (zone === 'pillars' && pilList.length >= 3) {
         return;
       } else {
-        state.placements[state.selectedStripId] = zone;
+        state.placements[stripId] = zone;
       }
+      state.flaggedWrongIds.delete(stripId);
       state.selectedStripId = null;
-      state.inspectionResult = null;
       render();
     };
 
@@ -1504,7 +1509,7 @@
       const c = PYRAMID_CASES[state.caseIndex];
       if (isCaseLocked(c.id)) return;
       delete state.placements[id];
-      state.inspectionResult = null;
+      state.flaggedWrongIds.delete(id);
       render();
     };
 
@@ -1513,7 +1518,7 @@
       if (isCaseLocked(c.id)) return;
       state.placements = {};
       state.selectedStripId = null;
-      state.inspectionResult = null;
+      state.flaggedWrongIds.clear();
       render();
     };
 
@@ -1525,6 +1530,7 @@
       state.placements = {};
       state.selectedStripId = null;
       state.inspectionResult = null;
+      state.flaggedWrongIds.clear();
       state.showHowToPlay = false;
       render();
     };
@@ -1538,9 +1544,9 @@
 
       const incorrectIds = c.strips.filter(s => state.placements[s.id] !== s.correctZone).map(s => s.id);
       const passed = incorrectIds.length === 0;
+      state.flaggedWrongIds = new Set(incorrectIds);
       state.inspectionResult = {
         passed,
-        incorrectIds: new Set(incorrectIds),
         correctCount: c.strips.length - incorrectIds.length,
       };
       if (passed) {
