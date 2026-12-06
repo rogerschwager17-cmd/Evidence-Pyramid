@@ -93,6 +93,19 @@
       outline: none;
       border-color: #818cf8;
     }
+    .howto-btn {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #a7f3d0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .howto-btn:hover {
+      background: rgba(16, 185, 129, 0.26);
+    }
     .guide-toggle-btn {
       background: rgba(99, 102, 241, 0.18);
       border: 1px solid rgba(129, 140, 248, 0.5);
@@ -125,6 +138,86 @@
       font-weight: 700;
       color: #34d399;
       margin: 2px 0 0;
+    }
+    .howto-screen {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .howto-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    @media (min-width: 760px) {
+      .steps-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .step-card {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .step-num {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.2);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      color: #a5b4fc;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .step-card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      color: #ffffff;
+    }
+    .step-card p {
+      margin: 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .rules-callout {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .rules-callout h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: #fcd34d;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .rules-callout ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+    .rules-callout li {
+      margin-bottom: 6px;
     }
     .cert-banner {
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(99, 102, 241, 0.16));
@@ -211,13 +304,20 @@
       background: rgba(99, 102, 241, 0.2);
       color: #ffffff;
     }
-    .tab-btn.locked {
+    .tab-btn.locked-mastered {
       background: rgba(16, 185, 129, 0.08);
       border-color: rgba(16, 185, 129, 0.3);
       color: #6ee7b7;
       opacity: 0.65;
       cursor: not-allowed;
       text-decoration: line-through;
+    }
+    .tab-btn.locked-failed {
+      background: rgba(244, 63, 94, 0.08);
+      border-color: rgba(244, 63, 94, 0.35);
+      color: #fda4af;
+      opacity: 0.7;
+      cursor: not-allowed;
     }
     .grid-main {
       display: grid;
@@ -293,7 +393,8 @@
       font-size: 13px;
       cursor: pointer;
     }
-    .strip-btn:hover { border-color: #475569; }
+    .strip-btn:hover:not(:disabled) { border-color: #475569; }
+    .strip-btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .strip-btn.selected {
       border-color: #fbbf24;
       background: rgba(245, 158, 11, 0.14);
@@ -367,6 +468,7 @@
       font-size: 13px;
       cursor: pointer;
     }
+    .placed-card.locked-card { cursor: default; }
     .placed-card.right { border-color: #10b981; background: rgba(16, 185, 129, 0.1); }
     .placed-card.wrong { border-color: #f43f5e; background: rgba(244, 63, 94, 0.14); }
     .placed-top { display: flex; justify-content: space-between; gap: 10px; }
@@ -412,16 +514,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .btn-retry-fresh {
-      background: #f59e0b;
-      color: #020617;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .btn-secondary:disabled { opacity: 0.4; cursor: not-allowed; }
     @keyframes triumphPop {
       0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
       60% { transform: scale(1.015); box-shadow: 0 0 28px 4px rgba(52, 211, 153, 0.28); }
@@ -437,6 +530,11 @@
       border-color: rgba(244, 63, 94, 0.55);
       background: rgba(69, 10, 10, 0.35);
       color: #fecdd3;
+    }
+    .result-box.locked-out {
+      border-color: rgba(244, 63, 94, 0.8);
+      background: rgba(69, 10, 10, 0.5);
+      color: #ffe4e6;
     }
     .result-box.pass {
       border-color: #34d399;
@@ -470,6 +568,18 @@
       margin-top: 14px;
       background: #10b981;
       color: #020617;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn-next-locked {
+      margin-top: 14px;
+      background: #f43f5e;
+      color: #ffffff;
       border: none;
       border-radius: 10px;
       padding: 9px 16px;
@@ -860,8 +970,10 @@
       inspectionResult: null,
       attemptsByCase: {},
       completedCases: new Set(),
+      failedCases: new Set(),
       orderedStripsByCase: {},
       showGuide: false,
+      showHowToPlay: false,
       learnerName: '',
     };
 
@@ -869,10 +981,18 @@
       return state.attemptsByCase[caseId] || 0;
     }
 
-    function findNextUnlockedCase(fromIndex) {
+    function isCaseLocked(caseId) {
+      return (
+        state.completedCases.has(caseId) ||
+        state.failedCases.has(caseId) ||
+        getAttemptsUsed(caseId) >= MAX_ATTEMPTS_PER_PASSAGE
+      );
+    }
+
+    function findNextPlayableCase(fromIndex) {
       for (let offset = 1; offset <= PYRAMID_CASES.length; offset++) {
         const candidateIdx = (fromIndex + offset) % PYRAMID_CASES.length;
-        if (!state.completedCases.has(PYRAMID_CASES[candidateIdx].id)) {
+        if (!isCaseLocked(PYRAMID_CASES[candidateIdx].id)) {
           return candidateIdx;
         }
       }
@@ -884,7 +1004,7 @@
       if (!AudioCtx) return;
       try {
         const ctx = new AudioCtx();
-        const notes = [523.25, 659.25, 783.99, 1046.5]; // C5, E5, G5, C6
+        const notes = [523.25, 659.25, 783.99, 1046.5];
         notes.forEach((freq, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -903,9 +1023,7 @@
           osc.stop(startTime + duration + 0.02);
         });
         setTimeout(() => ctx.close().catch(() => {}), 1000);
-      } catch (_) {
-        // Ignore audio errors if audio output is restricted
-      }
+      } catch (_) {}
     }
 
     function playGentleNudge() {
@@ -913,7 +1031,7 @@
       if (!AudioCtx) return;
       try {
         const ctx = new AudioCtx();
-        const notes = [196.0, 164.81]; // Soft G3 -> E3 nudge
+        const notes = [196.0, 164.81];
         notes.forEach((freq, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -932,9 +1050,7 @@
           osc.stop(startTime + duration + 0.02);
         });
         setTimeout(() => ctx.close().catch(() => {}), 800);
-      } catch (_) {
-        // Ignore audio errors if audio output is restricted
-      }
+      } catch (_) {}
     }
 
     function stopSpeech() {
@@ -999,14 +1115,73 @@
         <p style="color:#475569;font-size:14px;">This certifies that</p>
         <div class="student-name">${esc(displayName)}</div>
         <p style="font-size:15px;color:#1e293b;margin-top:12px;">
-          mastered <strong>${state.completedCases.size} of ${PYRAMID_CASES.length}</strong> Grade 6 ILEARN informational passages
-          (<strong>Indiana 6.RC.5</strong>) by identifying central ideas and major supporting details while filtering out opinions, outside knowledge, and minor trivia.
+          mastered all <strong>${state.completedCases.size} of ${PYRAMID_CASES.length}</strong> Grade 6 ILEARN informational passages
+          (<strong>Indiana 6.RC.5</strong>) within three blueprint checks per passage by identifying central ideas and major supporting details while filtering out opinions, outside knowledge, and minor trivia.
         </p>
         <p style="font-size:12px;color:#64748b;margin-top:24px;">Completed: ${esc(todayStr)}</p>
       `;
     }
 
+    function renderHowToPlayScreen() {
+      return `
+        <section class="howto-screen">
+          <div class="howto-header">
+            <div>
+              <div class="badges">
+                <span class="badge-indigo">How to Play</span>
+                <span class="badge-std">3 Tries Per Passage · Mastery Certificate</span>
+              </div>
+              <h1 style="margin:0;font-size:24px;color:#fff;">How to Build an Objective Summary Blueprint</h1>
+            </div>
+            <button type="button" class="btn-primary" onclick="toggleHowToPlay()">← Back to Game</button>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-num">Step 1 · Read &amp; Listen</span>
+              <h3>Read All 3 Paragraphs</h3>
+              <p>Read the nonfiction passage carefully—or click <strong>🔊 Read Passage Aloud</strong> to hear it. Look for what the whole passage is mostly about and how each paragraph builds on that idea.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">Step 2 · Sort the 8 Strips</span>
+              <h3>Select a Strip, Then Click a Tier</h3>
+              <p>Click any sentence strip (or click its <strong>🔊</strong> button to hear it), then click a tier on the right to place it. Click a placed strip to move it back if you change your mind.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">Step 3 · Pyramid vs. Scrap</span>
+              <h3>1 Capstone · 3 Pillars · 4 Scrap</h3>
+              <p><strong>Capstone (1):</strong> The overarching central idea for the whole passage.<br/>
+              <strong>Load-Bearing Pillars (3):</strong> Major supporting details that develop the central idea.<br/>
+              <strong>Scrap Bin (4):</strong> Opinions, "should" statements, outside facts, or minor trivia.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">Step 4 · 3 Checks &amp; Locking</span>
+              <h3>Inspect Carefully—3 Tries Max</h3>
+              <p>Once all 8 strips are placed, click <strong>Inspect Blueprint</strong>. You get up to <strong>3 checks per passage</strong> in a game. If all 3 checks are used without getting every strip right, that passage <strong>locks</strong> and you move on to the next one.</p>
+            </div>
+          </div>
+
+          <div class="rules-callout">
+            <h3>Earning the Certificate</h3>
+            <ul>
+              <li>To earn the <strong>Certificate of Objective Summary Mastery</strong>, you must solve and lock in <strong>all ${PYRAMID_CASES.length} passages</strong> during the game.</li>
+              <li>If a passage locks after 3 unsuccessful checks, you cannot retry that passage in the current game—so take your time reading the passage and checking each strip before clicking <strong>Inspect Blueprint</strong>!</li>
+            </ul>
+          </div>
+
+          <div style="text-align:right;">
+            <button type="button" class="btn-primary" onclick="toggleHowToPlay()">← Back to Passage</button>
+          </div>
+        </section>
+      `;
+    }
+
     function render() {
+      if (state.showHowToPlay) {
+        document.getElementById('app').innerHTML = renderHowToPlayScreen();
+        return;
+      }
+
       const c = PYRAMID_CASES[state.caseIndex];
       const strips = getOrderedStrips(c);
       const unassigned = strips.filter(s => !state.placements[s.id]);
@@ -1016,12 +1191,13 @@
       const totalPlaced = Object.keys(state.placements).length;
       const totalStrips = c.strips.length;
       const allMastered = state.completedCases.size === PYRAMID_CASES.length;
-      const nextUnlockedIdx = findNextUnlockedCase(state.caseIndex);
+      const nextPlayableIdx = findNextPlayableCase(state.caseIndex);
 
       const attemptsUsed = getAttemptsUsed(c.id);
       const attemptsLeft = Math.max(0, MAX_ATTEMPTS_PER_PASSAGE - attemptsUsed);
-      const isPassed = Boolean(state.inspectionResult?.passed);
-      const outOfTries = !isPassed && attemptsUsed >= MAX_ATTEMPTS_PER_PASSAGE;
+      const isPassed = state.completedCases.has(c.id) || Boolean(state.inspectionResult?.passed);
+      const isLockedOut = !isPassed && (state.failedCases.has(c.id) || attemptsUsed >= MAX_ATTEMPTS_PER_PASSAGE);
+      const canInteract = !isPassed && !isLockedOut;
 
       const capText = c.strips.find(s => s.correctZone === 'capstone')?.text || '';
       const pillarTexts = c.strips.filter(s => s.correctZone === 'pillars').map(s => s.text);
@@ -1040,7 +1216,11 @@
         return list.map(strip => {
           const isWrong = state.inspectionResult?.incorrectIds?.has(strip.id);
           const isRight = state.inspectionResult && !isWrong;
-          const cls = isWrong ? 'placed-card wrong' : isRight ? 'placed-card right' : 'placed-card';
+          const cls = [
+            'placed-card',
+            isWrong ? 'wrong' : isRight ? 'right' : '',
+            !canInteract ? 'locked-card' : '',
+          ].filter(Boolean).join(' ');
           let noteHtml = '';
           if (state.inspectionResult) {
             const noteText = isWrong
@@ -1054,7 +1234,7 @@
             <div class="${cls}" onclick="event.stopPropagation(); removeStrip('${esc(strip.id)}')">
               <div class="placed-top">
                 <span>${esc(strip.text)}</span>
-                <span class="remove-link">Remove</span>
+                ${canInteract ? `<span class="remove-link">Remove</span>` : ''}
               </div>
               ${noteHtml}
             </div>
@@ -1075,7 +1255,7 @@
                 Read the nonfiction passage carefully. Place <strong style="color:#fcd34d;">1 Central Idea</strong> on top,
                 <strong style="color:#7dd3fc;">3 Major Supporting Details</strong> in the pillars, and send
                 <strong style="color:#fda4af;">opinions, outside facts, or minor trivia</strong> to the Scrap Bin.
-                You have <strong style="color:#e2e8f0;">${MAX_ATTEMPTS_PER_PASSAGE} blueprint checks</strong> per passage, and completed passages lock once solved.
+                You have <strong style="color:#e2e8f0;">${MAX_ATTEMPTS_PER_PASSAGE} tries</strong> per passage—missing all 3 locks the passage for this game.
               </p>
             </div>
             <div class="header-actions">
@@ -1086,6 +1266,9 @@
                 value="${esc(state.learnerName)}"
                 oninput="updateLearnerName(this.value)"
               />
+              <button type="button" class="howto-btn" onclick="toggleHowToPlay()">
+                How to Play
+              </button>
               <button type="button" class="guide-toggle-btn" onclick="toggleGuide()">
                 ${state.showGuide ? 'Hide' : 'Show'} ILEARN Summary Guide (✅ vs ❌)
               </button>
@@ -1123,9 +1306,16 @@
 
           <div class="tabs">
             ${PYRAMID_CASES.map((item, idx) => {
-              const isLocked = state.completedCases.has(item.id);
-              const label = isLocked ? `✓ Locked · ${idx + 1}. ${esc(item.title)}` : `${idx + 1}. ${esc(item.title)}`;
-              return `<button type="button" class="tab-btn ${isLocked ? 'locked' : (idx === state.caseIndex ? 'active' : '')}" ${isLocked ? 'disabled title="Completed and locked"' : `onclick="selectCase(${idx})"`}>${label}</button>`;
+              const isMasteredTab = state.completedCases.has(item.id);
+              const isFailedTab = !isMasteredTab && (state.failedCases.has(item.id) || getAttemptsUsed(item.id) >= MAX_ATTEMPTS_PER_PASSAGE);
+              if (isMasteredTab) {
+                return `<button type="button" class="tab-btn locked-mastered" disabled title="Mastered and locked">✓ Mastered · ${idx + 1}. ${esc(item.title)}</button>`;
+              }
+              if (isFailedTab) {
+                return `<button type="button" class="tab-btn locked-failed" disabled title="Locked after 3 tries">✕ Locked · ${idx + 1}. ${esc(item.title)}</button>`;
+              }
+              const activeCls = idx === state.caseIndex ? 'active' : '';
+              return `<button type="button" class="tab-btn ${activeCls}" onclick="selectCase(${idx})">${idx + 1}. ${esc(item.title)}</button>`;
             }).join('')}
           </div>
         </header>
@@ -1160,16 +1350,16 @@
             <section class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
                 <strong style="font-size:12px;text-transform:uppercase;color:#cbd5e1;">Sentence Strips (${unassigned.length} remaining)</strong>
-                <button type="button" class="btn-secondary" onclick="resetCase()" ${isPassed ? 'disabled' : ''}>Reset</button>
+                <button type="button" class="btn-secondary" onclick="clearCurrentBoard()" ${!canInteract ? 'disabled' : ''}>Clear Board</button>
               </div>
               <p style="margin:4px 0 12px;font-size:12px;color:#94a3b8;">
                 Step 1: Click a strip below (or click 🔊 to hear it). Step 2: Click a blueprint tier on the right.
               </p>
               ${unassigned.length === 0
-                ? `<div class="empty-slot">All ${totalStrips} strips placed! Click <strong>Inspect Blueprint</strong> to check your work.</div>`
+                ? `<div class="empty-slot">${isLockedOut ? 'This passage is locked for this game.' : `All ${totalStrips} strips placed! Click <strong>Inspect Blueprint</strong> to check your work.`}</div>`
                 : unassigned.map(s => `
                     <div class="strip-row">
-                      <button type="button" class="strip-btn ${state.selectedStripId === s.id ? 'selected' : ''}" onclick="toggleSelect('${esc(s.id)}')">${esc(s.text)}</button>
+                      <button type="button" class="strip-btn ${state.selectedStripId === s.id ? 'selected' : ''}" ${!canInteract ? 'disabled' : ''} onclick="toggleSelect('${esc(s.id)}')">${esc(s.text)}</button>
                       <button type="button" class="listen-mini-btn" title="Listen to sentence" onclick="speakStripById('${esc(s.id)}')">🔊</button>
                     </div>
                   `).join('')
@@ -1178,35 +1368,35 @@
           </div>
 
           <div>
-            <section class="tier capstone ${state.selectedStripId && !isPassed && !outOfTries ? 'can-place' : ''}" onclick="assignZone('capstone')">
+            <section class="tier capstone ${state.selectedStripId && canInteract ? 'can-place' : ''}" onclick="assignZone('capstone')">
               <div class="tier-head">
                 <div>
                   <div class="tier-tag">Tier 1 · Capstone (${capstone.length} / 1 slot)</div>
                   <h3 class="tier-title">Overarching Central Idea</h3>
                 </div>
-                ${state.selectedStripId && !isPassed && !outOfTries ? `<span class="place-pill">Place Here</span>` : ''}
+                ${state.selectedStripId && canInteract ? `<span class="place-pill">Place Here</span>` : ''}
               </div>
               ${renderPlacedList(capstone, 'capstone')}
             </section>
 
-            <section class="tier pillars ${state.selectedStripId && pillars.length < 3 && !isPassed && !outOfTries ? 'can-place' : ''}" onclick="assignZone('pillars')">
+            <section class="tier pillars ${state.selectedStripId && pillars.length < 3 && canInteract ? 'can-place' : ''}" onclick="assignZone('pillars')">
               <div class="tier-head">
                 <div>
                   <div class="tier-tag">Tier 2 · Load-Bearing Pillars (${pillars.length} / 3 slots)</div>
                   <h3 class="tier-title">Major Supporting Details (Conveying the Central Idea)</h3>
                 </div>
-                ${state.selectedStripId && pillars.length < 3 && !isPassed && !outOfTries ? `<span class="place-pill">Add Pillar</span>` : ''}
+                ${state.selectedStripId && pillars.length < 3 && canInteract ? `<span class="place-pill">Add Pillar</span>` : ''}
               </div>
               ${renderPlacedList(pillars, 'pillars')}
             </section>
 
-            <section class="tier scrap ${state.selectedStripId && !isPassed && !outOfTries ? 'can-place' : ''}" onclick="assignZone('scrap')">
+            <section class="tier scrap ${state.selectedStripId && canInteract ? 'can-place' : ''}" onclick="assignZone('scrap')">
               <div class="tier-head">
                 <div>
                   <div class="tier-tag">Tier 3 · Scrap Bin (${scrap.length} / 4 slots)</div>
                   <h3 class="tier-title">Leave Out (Opinions, Outside Knowledge &amp; Minor Trivia)</h3>
                 </div>
-                ${state.selectedStripId && !isPassed && !outOfTries ? `<span class="place-pill">Send to Scrap</span>` : ''}
+                ${state.selectedStripId && canInteract ? `<span class="place-pill">Send to Scrap</span>` : ''}
               </div>
               ${renderPlacedList(scrap, 'scrap')}
             </section>
@@ -1214,25 +1404,34 @@
             <div class="action-bar">
               <span style="font-size:12px;color:#94a3b8;">
                 Placed <strong style="color:#fff;">${totalPlaced}</strong> of <strong style="color:#fff;">${totalStrips}</strong> strips ·
-                Checks left: <strong style="color:${attemptsLeft === 0 && !isPassed ? '#fda4af' : '#e2e8f0'};">${attemptsLeft} / ${MAX_ATTEMPTS_PER_PASSAGE}</strong>
+                Tries left: <strong style="color:${isLockedOut ? '#fda4af' : '#e2e8f0'};">${attemptsLeft} / ${MAX_ATTEMPTS_PER_PASSAGE}</strong>
               </span>
               <div class="action-right">
-                ${outOfTries
-                  ? `<button type="button" class="btn-retry-fresh" onclick="resetCase()">Reset Passage (New 3 Checks)</button>`
-                  : `<button type="button" class="btn-primary" onclick="inspectBlueprint()" ${totalPlaced < totalStrips || isPassed ? 'disabled' : ''}>Inspect Blueprint</button>`
-                }
+                <button type="button" class="btn-primary" onclick="inspectBlueprint()" ${totalPlaced < totalStrips || !canInteract ? 'disabled' : ''}>
+                  ${isLockedOut ? 'Passage Locked' : 'Inspect Blueprint'}
+                </button>
               </div>
             </div>
 
-            ${state.inspectionResult && !state.inspectionResult.passed ? `
-              <div class="result-box fail">
-                <strong>${state.inspectionResult.correctCount} of ${totalStrips} strips in the right tier.</strong>
-                ${outOfTries
-                  ? `<p style="margin:6px 0 0;font-size:13px;">You used all ${MAX_ATTEMPTS_PER_PASSAGE} blueprint checks on this passage. Reread the passage and click <strong>Reset Passage (New 3 Checks)</strong> to build a fresh blueprint.</p>`
-                  : `<p style="margin:6px 0 0;font-size:13px;">You have <strong>${attemptsLeft}</strong> check${attemptsLeft === 1 ? '' : 's'} remaining on this passage—review the highlighted cards above and adjust carefully.</p>`
+            ${isLockedOut ? `
+              <div class="result-box locked-out">
+                <strong>Passage Locked — All ${MAX_ATTEMPTS_PER_PASSAGE} Tries Used</strong>
+                <p style="margin:6px 0 0;font-size:13px;">
+                  You had <strong>${state.inspectionResult?.correctCount ?? 0} of ${totalStrips}</strong> strips in the right tier on your final try. Because this passage is locked for the current game, move on to another passage.
+                </p>
+                ${nextPlayableIdx !== null
+                  ? `<button type="button" class="btn-next-locked" onclick="selectCase(${nextPlayableIdx})">Move to Next Passage →</button>`
+                  : `<p style="margin:10px 0 0;font-size:13px;color:#fecdd3;">No unlocked passages remain in this game. Master all ${PYRAMID_CASES.length} passages to earn the certificate.</p>`
                 }
               </div>
-            ` : ''}
+            ` : (state.inspectionResult && !state.inspectionResult.passed ? `
+              <div class="result-box fail">
+                <strong>${state.inspectionResult.correctCount} of ${totalStrips} strips in the right tier.</strong>
+                <p style="margin:6px 0 0;font-size:13px;">
+                  You have <strong>${attemptsLeft}</strong> tr${attemptsLeft === 1 ? 'y' : 'ies'} remaining on this passage—review the highlighted cards above and adjust carefully.
+                </p>
+              </div>
+            ` : '')}
 
             ${state.inspectionResult?.passed ? `
               <section class="result-box pass">
@@ -1242,8 +1441,8 @@
                   <span style="font-size:12px;background:rgba(16,185,129,0.2);padding:2px 10px;border-radius:999px;">${wordCount} words · 100% Objective</span>
                 </div>
                 <div class="summary-quote">${esc(stitchedSummary)}</div>
-                ${nextUnlockedIdx !== null
-                  ? `<button type="button" class="btn-next" onclick="selectCase(${nextUnlockedIdx})">Next Unlocked Passage →</button>`
+                ${nextPlayableIdx !== null
+                  ? `<button type="button" class="btn-next" onclick="selectCase(${nextPlayableIdx})">Next Unlocked Passage →</button>`
                   : ''
                 }
               </section>
@@ -1268,16 +1467,22 @@
       render();
     };
 
+    window.toggleHowToPlay = () => {
+      stopSpeech();
+      state.showHowToPlay = !state.showHowToPlay;
+      render();
+    };
+
     window.toggleSelect = (id) => {
       const c = PYRAMID_CASES[state.caseIndex];
-      if (state.inspectionResult?.passed || getAttemptsUsed(c.id) >= MAX_ATTEMPTS_PER_PASSAGE) return;
+      if (isCaseLocked(c.id)) return;
       state.selectedStripId = state.selectedStripId === id ? null : id;
       render();
     };
 
     window.assignZone = (zone) => {
       const c = PYRAMID_CASES[state.caseIndex];
-      if (!state.selectedStripId || state.inspectionResult?.passed || getAttemptsUsed(c.id) >= MAX_ATTEMPTS_PER_PASSAGE) return;
+      if (!state.selectedStripId || isCaseLocked(c.id)) return;
       const strips = getOrderedStrips(c);
       const capList = strips.filter(s => state.placements[s.id] === 'capstone');
       const pilList = strips.filter(s => state.placements[s.id] === 'pillars');
@@ -1297,37 +1502,36 @@
 
     window.removeStrip = (id) => {
       const c = PYRAMID_CASES[state.caseIndex];
-      if (state.inspectionResult?.passed || getAttemptsUsed(c.id) >= MAX_ATTEMPTS_PER_PASSAGE) return;
+      if (isCaseLocked(c.id)) return;
       delete state.placements[id];
       state.inspectionResult = null;
       render();
     };
 
-    window.resetCase = () => {
-      stopSpeech();
+    window.clearCurrentBoard = () => {
       const c = PYRAMID_CASES[state.caseIndex];
-      if (state.completedCases.has(c.id)) return;
+      if (isCaseLocked(c.id)) return;
       state.placements = {};
       state.selectedStripId = null;
       state.inspectionResult = null;
-      state.attemptsByCase[c.id] = 0;
-      delete state.orderedStripsByCase[c.id];
       render();
     };
 
     window.selectCase = (idx) => {
-      if (state.completedCases.has(PYRAMID_CASES[idx].id)) return;
+      const target = PYRAMID_CASES[idx];
+      if (!target || isCaseLocked(target.id)) return;
       stopSpeech();
       state.caseIndex = idx;
       state.placements = {};
       state.selectedStripId = null;
       state.inspectionResult = null;
+      state.showHowToPlay = false;
       render();
     };
 
     window.inspectBlueprint = () => {
       const c = PYRAMID_CASES[state.caseIndex];
-      if (state.inspectionResult?.passed || getAttemptsUsed(c.id) >= MAX_ATTEMPTS_PER_PASSAGE) return;
+      if (isCaseLocked(c.id)) return;
 
       const nextAttempts = getAttemptsUsed(c.id) + 1;
       state.attemptsByCase[c.id] = nextAttempts;
@@ -1341,8 +1545,13 @@
       };
       if (passed) {
         state.completedCases.add(c.id);
+        state.failedCases.delete(c.id);
         playTriumphFanfare();
       } else {
+        if (nextAttempts >= MAX_ATTEMPTS_PER_PASSAGE) {
+          state.failedCases.add(c.id);
+          state.selectedStripId = null;
+        }
         playGentleNudge();
       }
       render();
