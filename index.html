@@ -470,12 +470,10 @@
     }
     .placed-card.locked-card { cursor: default; }
     .placed-card.right { border-color: #10b981; background: rgba(16, 185, 129, 0.1); }
-    .placed-card.wrong { border-color: #f43f5e; background: rgba(244, 63, 94, 0.14); }
     .placed-top { display: flex; justify-content: space-between; gap: 10px; }
     .remove-link { font-size: 11px; color: #94a3b8; text-decoration: underline; flex-shrink: 0; }
     .feedback-note { font-size: 12px; margin-top: 6px; font-weight: 500; }
     .feedback-note.right { color: #6ee7b7; }
-    .feedback-note.wrong { color: #fda4af; }
     .action-bar {
       display: flex;
       flex-wrap: wrap;
@@ -515,6 +513,20 @@
       cursor: pointer;
     }
     .btn-secondary:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-try-again {
+      margin-top: 12px;
+      background: #fbbf24;
+      color: #020617;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-try-again:hover {
+      background: #fcd34d;
+    }
     @keyframes triumphPop {
       0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
       60% { transform: scale(1.015); box-shadow: 0 0 28px 4px rgba(52, 211, 153, 0.28); }
@@ -527,9 +539,18 @@
       border: 2px solid;
     }
     .result-box.fail {
-      border-color: rgba(244, 63, 94, 0.55);
-      background: rgba(69, 10, 10, 0.35);
-      color: #fecdd3;
+      border-color: rgba(251, 191, 36, 0.6);
+      background: rgba(69, 26, 3, 0.35);
+      color: #fef3c7;
+    }
+    .diagnostic-list {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      font-size: 13px;
+      color: #fde68a;
+    }
+    .diagnostic-list li {
+      margin-bottom: 6px;
     }
     .result-box.locked-out {
       border-color: rgba(244, 63, 94, 0.8);
@@ -968,7 +989,7 @@
       selectedStripId: null,
       placements: {},
       inspectionResult: null,
-      flaggedWrongIds: new Set(),
+      awaitingRetryReset: false,
       attemptsByCase: {},
       completedCases: new Set(),
       failedCases: new Set(),
@@ -998,6 +1019,49 @@
         }
       }
       return null;
+    }
+
+    function buildDiagnostics(c, placements) {
+      const hints = [];
+
+      const placedCap = c.strips.find(s => placements[s.id] === 'capstone');
+      if (placedCap) {
+        if (placedCap.correctZone === 'capstone') {
+          hints.push('Central Idea: Your Central Idea captures the overarching message of the whole passage.');
+        } else if (placedCap.correctZone === 'pillars') {
+          hints.push('Central Idea: Check your Central Idea—that statement is a Supporting Detail from one section rather than the overarching Central Idea of the entire passage.');
+        } else {
+          hints.push('Central Idea: Check your Central Idea—that statement is an opinion, outside fact, or minor detail rather than the Central Idea.');
+        }
+      }
+
+      const placedPillars = c.strips.filter(s => placements[s.id] === 'pillars');
+      const capInPillars = placedPillars.filter(s => s.correctZone === 'capstone').length;
+      const scrapInPillars = placedPillars.filter(s => s.correctZone === 'scrap').length;
+      const rightPillars = placedPillars.filter(s => s.correctZone === 'pillars').length;
+
+      if (rightPillars === 3) {
+        hints.push('Supporting Details: All 3 of your Supporting Details directly develop the Central Idea.');
+      } else {
+        const parts = [];
+        if (capInPillars > 0) {
+          parts.push('1 statement in Supporting Details is broad enough to be the Central Idea');
+        }
+        if (scrapInPillars > 0) {
+          parts.push(`${scrapInPillars} statement${scrapInPillars === 1 ? ' is' : 's are'} minor trivia, outside knowledge, or opinion that belongs in the Scrap Bin`);
+        }
+        hints.push(`Supporting Details: You have ${rightPillars} of 3 major Supporting Details in place (${parts.join('; ')}).`);
+      }
+
+      const placedScrap = c.strips.filter(s => placements[s.id] === 'scrap');
+      const coreInScrap = placedScrap.filter(s => s.correctZone === 'capstone' || s.correctZone === 'pillars').length;
+      if (coreInScrap > 0) {
+        hints.push(`Scrap Bin: Check the Scrap Bin—${coreInScrap} core statement${coreInScrap === 1 ? ' (Central Idea or Supporting Detail) was' : 's (Central Idea or Supporting Details) were'} left out of your summary.`);
+      } else {
+        hints.push('Scrap Bin: Good filtering—every statement in your Scrap Bin is non-essential or non-objective.');
+      }
+
+      return hints;
     }
 
     function playTriumphFanfare() {
@@ -1117,7 +1181,7 @@
         <div class="student-name">${esc(displayName)}</div>
         <p style="font-size:15px;color:#1e293b;margin-top:12px;">
           mastered all <strong>${state.completedCases.size} of ${PYRAMID_CASES.length}</strong> Grade 6 ILEARN informational passages
-          (<strong>Indiana 6.RC.5</strong>) within three blueprint checks per passage by identifying central ideas and major supporting details while filtering out opinions, outside knowledge, and minor trivia.
+          (<strong>Indiana 6.RC.5</strong>) within three blueprint checks per passage by identifying central ideas and supporting details while filtering out opinions, outside knowledge, and minor trivia.
         </p>
         <p style="font-size:12px;color:#64748b;margin-top:24px;">Completed: ${esc(todayStr)}</p>
       `;
@@ -1141,24 +1205,24 @@
             <div class="step-card">
               <span class="step-num">Step 1 · Read &amp; Listen</span>
               <h3>Read All 3 Paragraphs</h3>
-              <p>Read the nonfiction passage carefully—or click <strong>🔊 Read Passage Aloud</strong> to hear it. Look for what the whole passage is mostly about and how each paragraph builds on that idea.</p>
+              <p>Read the nonfiction passage carefully—or click <strong>🔊 Read Passage Aloud</strong> to hear it. Look for the overarching Central Idea and the Supporting Details that develop it.</p>
             </div>
             <div class="step-card">
               <span class="step-num">Step 2 · Sort the 8 Strips</span>
               <h3>Select a Strip, Then Click a Tier</h3>
-              <p>Click any sentence strip (or click its <strong>🔊</strong> button to hear it), then click a tier on the right to place it. Click a placed strip to move it back if you change your mind.</p>
+              <p>Click any sentence strip (or click its <strong>🔊</strong> button to hear it), then click a tier on the right to place it. Before inspecting, click a placed strip to move it back if you change your mind.</p>
             </div>
             <div class="step-card">
-              <span class="step-num">Step 3 · Pyramid vs. Scrap</span>
-              <h3>1 Capstone · 3 Pillars · 4 Scrap</h3>
-              <p><strong>Capstone (1):</strong> The overarching central idea for the whole passage.<br/>
-              <strong>Load-Bearing Pillars (3):</strong> Major supporting details that develop the central idea.<br/>
+              <span class="step-num">Step 3 · Central Idea vs. Details</span>
+              <h3>1 Central Idea · 3 Supporting Details · 4 Scrap</h3>
+              <p><strong>Central Idea (1):</strong> What the whole passage is mostly about.<br/>
+              <strong>Supporting Details (3):</strong> Major facts that develop the Central Idea.<br/>
               <strong>Scrap Bin (4):</strong> Opinions, "should" statements, outside facts, or minor trivia.</p>
             </div>
             <div class="step-card">
-              <span class="step-num">Step 4 · 3 Checks &amp; Locking</span>
-              <h3>Inspect Carefully—3 Tries Max</h3>
-              <p>Once all 8 strips are placed, click <strong>Inspect Blueprint</strong>. You get up to <strong>3 checks per passage</strong> in a game. If all 3 checks are used without getting every strip right, that passage <strong>locks</strong> and you move on to the next one.</p>
+              <span class="step-num">Step 4 · Review Diagnostics &amp; Try Again</span>
+              <h3>3 Checks Max Per Passage</h3>
+              <p>Click <strong>Inspect Blueprint</strong> to get feedback on your <strong>Central Idea</strong> and <strong>Supporting Details</strong>. Review your board carefully, then click <strong>Try Again</strong> to reset and re-sort. After 3 unsuccessful checks, the passage locks.</p>
             </div>
           </div>
 
@@ -1166,7 +1230,7 @@
             <h3>Earning the Certificate</h3>
             <ul>
               <li>To earn the <strong>Certificate of Objective Summary Mastery</strong>, you must solve and lock in <strong>all ${PYRAMID_CASES.length} passages</strong> during the game.</li>
-              <li>If a passage locks after 3 unsuccessful checks, you cannot retry that passage in the current game—so take your time reading the passage and checking each strip before clicking <strong>Inspect Blueprint</strong>!</li>
+              <li>If a passage locks after 3 unsuccessful checks, you cannot retry that passage in the current game—so review the diagnostic feedback carefully before clicking <strong>Try Again</strong>!</li>
             </ul>
           </div>
 
@@ -1198,7 +1262,8 @@
       const attemptsLeft = Math.max(0, MAX_ATTEMPTS_PER_PASSAGE - attemptsUsed);
       const isPassed = state.completedCases.has(c.id) || Boolean(state.inspectionResult?.passed);
       const isLockedOut = !isPassed && (state.failedCases.has(c.id) || attemptsUsed >= MAX_ATTEMPTS_PER_PASSAGE);
-      const canInteract = !isPassed && !isLockedOut;
+      const isReviewingFailedCheck = !isPassed && !isLockedOut && state.awaitingRetryReset;
+      const canInteract = !isPassed && !isLockedOut && !isReviewingFailedCheck;
 
       const capText = c.strips.find(s => s.correctZone === 'capstone')?.text || '';
       const pillarTexts = c.strips.filter(s => s.correctZone === 'pillars').map(s => s.text);
@@ -1208,27 +1273,21 @@
       const renderPlacedList = (list, zone) => {
         if (!list.length) {
           const msg = zone === 'capstone'
-            ? 'Select the single sentence that captures the central idea of the entire passage.'
+            ? 'Select the single sentence that captures the Central Idea of the entire passage.'
             : zone === 'pillars'
-            ? 'Place the 3 major supporting details (one per paragraph) that develop the central idea.'
+            ? 'Place the 3 major Supporting Details (one per paragraph) that develop the Central Idea.'
             : 'Send any sentence with personal judgment, outside knowledge, or minor trivia here.';
           return `<div class="empty-slot">${esc(msg)}</div>`;
         }
         return list.map(strip => {
-          const isWrong = state.flaggedWrongIds.has(strip.id);
-          const isRight = state.inspectionResult?.passed || (state.flaggedWrongIds.size > 0 && !isWrong);
+          const isRight = Boolean(state.inspectionResult?.passed);
           const cls = [
             'placed-card',
-            isWrong ? 'wrong' : isRight ? 'right' : '',
+            isRight ? 'right' : '',
             !canInteract ? 'locked-card' : '',
           ].filter(Boolean).join(' ');
           let noteHtml = '';
-          if (isWrong) {
-            const noteText = zone === 'scrap'
-              ? 'Careful — this is actually a core idea needed in the pyramid! Click to remove and fix.'
-              : 'Not quite — check whether this belongs in a different tier. Click to remove and fix.';
-            noteHtml = `<div class="feedback-note wrong">${esc(noteText)}</div>`;
-          } else if (state.inspectionResult?.passed) {
+          if (state.inspectionResult?.passed) {
             const noteText = zone === 'scrap' ? `${strip.reasonTag}: ${strip.feedback}` : strip.feedback;
             noteHtml = `<div class="feedback-note right">${esc(noteText)}</div>`;
           }
@@ -1255,7 +1314,7 @@
               <h1 style="margin:0;font-size:22px;color:#fff;">ILEARN Objective Summary Architect</h1>
               <p style="margin:6px 0 0;font-size:14px;color:#94a3b8;">
                 Read the nonfiction passage carefully. Place <strong style="color:#fcd34d;">1 Central Idea</strong> on top,
-                <strong style="color:#7dd3fc;">3 Major Supporting Details</strong> in the pillars, and send
+                <strong style="color:#7dd3fc;">3 Supporting Details</strong> in the pillars, and send
                 <strong style="color:#fda4af;">opinions, outside facts, or minor trivia</strong> to the Scrap Bin.
                 You have <strong style="color:#e2e8f0;">${MAX_ATTEMPTS_PER_PASSAGE} tries</strong> per passage—missing all 3 locks the passage for this game.
               </p>
@@ -1288,9 +1347,9 @@
                   <h4>✅ Include in an Objective Summary</h4>
                   <ul>
                     <li><strong>Central Idea:</strong> A clear, overarching statement of what the nonfiction passage is mostly about.</li>
-                    <li><strong>Major Supporting Details (3 key points):</strong> Essential facts or developments across the passage that directly support the central idea.</li>
+                    <li><strong>Supporting Details (3 key points):</strong> Essential facts or developments across the passage that directly support the Central Idea.</li>
                     <li><strong>Objective Language:</strong> Neutral, accurate statements based on the text without personal judgment or bias.</li>
-                    <li><strong>Clear Progression:</strong> Ideas ordered logically to show how the central idea is conveyed across the text.</li>
+                    <li><strong>Clear Progression:</strong> Ideas ordered logically to show how the Central Idea is conveyed across the text.</li>
                   </ul>
                 </div>
                 <div class="rubric-col exclude">
@@ -1299,7 +1358,7 @@
                     <li><strong>Personal Opinions &amp; Judgments:</strong> Words like "smartest," "coolest," "should," or personal reactions—objective summaries stay neutral.</li>
                     <li><strong>Minor Details &amp; Side Trivia:</strong> Small specific facts or single examples that do not carry the main point.</li>
                     <li><strong>Outside Knowledge:</strong> Facts from outside the passage that are not stated in the text.</li>
-                    <li><strong>Unconnected Bits:</strong> Partial details that do not support the overarching central idea.</li>
+                    <li><strong>Unconnected Bits:</strong> Partial details that do not support the overarching Central Idea.</li>
                   </ul>
                 </div>
               </div>
@@ -1358,7 +1417,13 @@
                 Step 1: Click a strip below (or click 🔊 to hear it). Step 2: Click a blueprint tier on the right.
               </p>
               ${unassigned.length === 0
-                ? `<div class="empty-slot">${isLockedOut ? 'This passage is locked for this game.' : `All ${totalStrips} strips placed! Click <strong>Inspect Blueprint</strong> to check your work.`}</div>`
+                ? `<div class="empty-slot">${
+                    isLockedOut
+                      ? 'This passage is locked for this game.'
+                      : isReviewingFailedCheck
+                      ? 'Review the diagnostic feedback on the right, then click <strong>Try Again</strong> to reset and re-sort.'
+                      : `All ${totalStrips} strips placed! Click <strong>Inspect Blueprint</strong> to check your work.`
+                  }</div>`
                 : unassigned.map(s => `
                     <div class="strip-row">
                       <button type="button" class="strip-btn ${state.selectedStripId === s.id ? 'selected' : ''}" ${!canInteract ? 'disabled' : ''} onclick="toggleSelect('${esc(s.id)}')">${esc(s.text)}</button>
@@ -1374,7 +1439,7 @@
               <div class="tier-head">
                 <div>
                   <div class="tier-tag">Tier 1 · Capstone (${capstone.length} / 1 slot)</div>
-                  <h3 class="tier-title">Overarching Central Idea</h3>
+                  <h3 class="tier-title">Central Idea</h3>
                 </div>
                 ${state.selectedStripId && canInteract ? `<span class="place-pill">Place Here</span>` : ''}
               </div>
@@ -1385,7 +1450,7 @@
               <div class="tier-head">
                 <div>
                   <div class="tier-tag">Tier 2 · Load-Bearing Pillars (${pillars.length} / 3 slots)</div>
-                  <h3 class="tier-title">Major Supporting Details (Conveying the Central Idea)</h3>
+                  <h3 class="tier-title">Supporting Details (Conveying the Central Idea)</h3>
                 </div>
                 ${state.selectedStripId && pillars.length < 3 && canInteract ? `<span class="place-pill">Add Pillar</span>` : ''}
               </div>
@@ -1410,7 +1475,7 @@
               </span>
               <div class="action-right">
                 <button type="button" class="btn-primary" onclick="inspectBlueprint()" ${totalPlaced < totalStrips || !canInteract ? 'disabled' : ''}>
-                  ${isLockedOut ? 'Passage Locked' : 'Inspect Blueprint'}
+                  ${isLockedOut ? 'Passage Locked' : isReviewingFailedCheck ? 'Reviewing Feedback...' : 'Inspect Blueprint'}
                 </button>
               </div>
             </div>
@@ -1428,10 +1493,14 @@
               </div>
             ` : (state.inspectionResult && !state.inspectionResult.passed ? `
               <div class="result-box fail">
-                <strong>${state.inspectionResult.correctCount} of ${totalStrips} strips in the right tier.</strong>
-                <p style="margin:6px 0 0;font-size:13px;">
-                  You have <strong>${attemptsLeft}</strong> tr${attemptsLeft === 1 ? 'y' : 'ies'} remaining on this passage—red cards stay marked until you remove or change that strip.
+                <strong>Blueprint Diagnostic — ${state.inspectionResult.correctCount} of ${totalStrips} strips in the right tier</strong>
+                <ul class="diagnostic-list">
+                  ${(state.inspectionResult.diagnostics || []).map(item => `<li>${esc(item)}</li>`).join('')}
+                </ul>
+                <p style="margin:10px 0 0;font-size:13px;color:#fde68a;">
+                  Review your placements above while you still have <strong>${attemptsLeft}</strong> tr${attemptsLeft === 1 ? 'y' : 'ies'} left, then click <strong>Try Again</strong> to reset the board and re-sort.
                 </p>
+                <button type="button" class="btn-try-again" onclick="resetForRetry()">Try Again (Reset Board)</button>
               </div>
             ` : '')}
 
@@ -1477,14 +1546,14 @@
 
     window.toggleSelect = (id) => {
       const c = PYRAMID_CASES[state.caseIndex];
-      if (isCaseLocked(c.id)) return;
+      if (isCaseLocked(c.id) || state.awaitingRetryReset) return;
       state.selectedStripId = state.selectedStripId === id ? null : id;
       render();
     };
 
     window.assignZone = (zone) => {
       const c = PYRAMID_CASES[state.caseIndex];
-      if (!state.selectedStripId || isCaseLocked(c.id)) return;
+      if (!state.selectedStripId || isCaseLocked(c.id) || state.awaitingRetryReset) return;
       const strips = getOrderedStrips(c);
       const capList = strips.filter(s => state.placements[s.id] === 'capstone');
       const pilList = strips.filter(s => state.placements[s.id] === 'pillars');
@@ -1493,32 +1562,39 @@
       if (zone === 'capstone' && capList.length >= 1) {
         const replacedId = capList[0].id;
         delete state.placements[replacedId];
-        state.flaggedWrongIds.delete(replacedId);
         state.placements[stripId] = 'capstone';
       } else if (zone === 'pillars' && pilList.length >= 3) {
         return;
       } else {
         state.placements[stripId] = zone;
       }
-      state.flaggedWrongIds.delete(stripId);
       state.selectedStripId = null;
       render();
     };
 
     window.removeStrip = (id) => {
       const c = PYRAMID_CASES[state.caseIndex];
-      if (isCaseLocked(c.id)) return;
+      if (isCaseLocked(c.id) || state.awaitingRetryReset) return;
       delete state.placements[id];
-      state.flaggedWrongIds.delete(id);
       render();
     };
 
     window.clearCurrentBoard = () => {
       const c = PYRAMID_CASES[state.caseIndex];
-      if (isCaseLocked(c.id)) return;
+      if (isCaseLocked(c.id) || state.awaitingRetryReset) return;
       state.placements = {};
       state.selectedStripId = null;
-      state.flaggedWrongIds.clear();
+      render();
+    };
+
+    window.resetForRetry = () => {
+      const c = PYRAMID_CASES[state.caseIndex];
+      if (isCaseLocked(c.id)) return;
+      stopSpeech();
+      state.placements = {};
+      state.selectedStripId = null;
+      state.inspectionResult = null;
+      state.awaitingRetryReset = false;
       render();
     };
 
@@ -1530,33 +1606,40 @@
       state.placements = {};
       state.selectedStripId = null;
       state.inspectionResult = null;
-      state.flaggedWrongIds.clear();
+      state.awaitingRetryReset = false;
       state.showHowToPlay = false;
       render();
     };
 
     window.inspectBlueprint = () => {
       const c = PYRAMID_CASES[state.caseIndex];
-      if (isCaseLocked(c.id)) return;
+      if (isCaseLocked(c.id) || state.awaitingRetryReset) return;
 
       const nextAttempts = getAttemptsUsed(c.id) + 1;
       state.attemptsByCase[c.id] = nextAttempts;
 
       const incorrectIds = c.strips.filter(s => state.placements[s.id] !== s.correctZone).map(s => s.id);
       const passed = incorrectIds.length === 0;
-      state.flaggedWrongIds = new Set(incorrectIds);
+      const diagnostics = passed ? [] : buildDiagnostics(c, state.placements);
+
       state.inspectionResult = {
         passed,
         correctCount: c.strips.length - incorrectIds.length,
+        diagnostics,
       };
+      state.selectedStripId = null;
+
       if (passed) {
         state.completedCases.add(c.id);
         state.failedCases.delete(c.id);
+        state.awaitingRetryReset = false;
         playTriumphFanfare();
       } else {
         if (nextAttempts >= MAX_ATTEMPTS_PER_PASSAGE) {
           state.failedCases.add(c.id);
-          state.selectedStripId = null;
+          state.awaitingRetryReset = false;
+        } else {
+          state.awaitingRetryReset = true;
         }
         playGentleNudge();
       }
@@ -1566,4 +1649,9 @@
     render();
   </script>
 </body>
+</html>
+LP <html>
+<html>
+
+</html>
 </html>
