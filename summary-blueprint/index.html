@@ -1,1 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Schwager Presents - The Evidence Period</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #020617;
+      color: #f1f5f9;
+      line-height: 1.5;
+    }
+    .topbar {
+      border-bottom: 1px solid #1e293b;
+      background: rgba(15, 23, 42, 0.96);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 1152px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .container {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+    .card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .badge-indigo {
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      color: #a5b4fc;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .badge-std {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .name-input {
+      background: #020617;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      min-width: 185px;
+    }
+    .name-input:focus {
+      outline: none;
+      border-color: #818cf8;
+    }
+    .howto-btn {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #a7f3d0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .howto-btn:hover {
+      background: rgba(16, 185, 129, 0.26);
+    }
+    .guide-toggle-btn {
+      background: rgba(99, 102, 241, 0.18);
+      border: 1px solid rgba(129, 140, 248, 0.5);
+      color: #e0e7ff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .guide-toggle-btn:hover {
+      background: rgba(99, 102, 241, 0.28);
+    }
+    .mastered-box {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 10px 16px;
+      text-align: right;
+    }
+    .mastered-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin: 0;
+    }
+    .mastered-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: #34d399;
+      margin: 2px 0 0;
+    }
+    .howto-screen {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .howto-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    @media (min-width: 760px) {
+      .steps-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .step-card {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .step-num {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.2);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      color: #a5b4fc;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .step-card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      color: #ffffff;
+    }
+    .step-card p {
+      margin: 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .rules-callout {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .rules-callout h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: #fcd34d;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .rules-callout ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+    .rules-callout li {
+      margin-bottom: 6px;
+    }
+    .cert-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(99, 102, 241, 0.16));
+      border: 2px solid #34d399;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .btn-print {
+      background: #34d399;
+      color: #020617;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .rubric-drawer {
+      margin-top: 16px;
+      border-top: 1px solid #1e293b;
+      padding-top: 16px;
+    }
+    .rubric-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 820px) {
+      .rubric-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .rubric-col {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13px;
+    }
+    .rubric-col.include { border-color: rgba(16, 185, 129, 0.45); }
+    .rubric-col.exclude { border-color: rgba(244, 63, 94, 0.45); }
+    .rubric-col h4 {
+      margin: 0 0 10px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .rubric-col.include h4 { color: #6ee7b7; }
+    .rubric-col.exclude h4 { color: #fda4af; }
+    .rubric-col ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #cbd5e1;
+    }
+    .rubric-col li {
+      margin-bottom: 8px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-top: 1px solid #1e293b;
+      margin-top: 16px;
+      padding-top: 14px;
+    }
+    .tab-btn {
+      background: #020617;
+      border: 1px solid #1e293b;
+      color: #94a3b8;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      border-color: #818cf8;
+      background: rgba(99, 102, 241, 0.2);
+      color: #ffffff;
+    }
+    .tab-btn.locked-mastered {
+      background: rgba(16, 185, 129, 0.08);
+      border-color: rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+      opacity: 0.65;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+    .tab-btn.locked-failed {
+      background: rgba(244, 63, 94, 0.08);
+      border-color: rgba(244, 63, 94, 0.35);
+      color: #fda4af;
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 960px) {
+      .grid-main {
+        grid-template-columns: 5fr 7fr;
+      }
+    }
+    .tts-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tts-btn {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tts-btn:hover {
+      background: rgba(56, 189, 248, 0.24);
+    }
+    .tts-stop-btn {
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fecdd3;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .para-box {
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(30, 41, 59, 0.9);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    .para-num {
+      background: #1e293b;
+      color: #94a3b8;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-right: 8px;
+    }
+    .strip-row {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .strip-btn {
+      flex: 1;
+      text-align: left;
+      background: #020617;
+      border: 1px solid #1e293b;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .strip-btn:hover:not(:disabled) { border-color: #475569; }
+    .strip-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .strip-btn.selected {
+      border-color: #fbbf24;
+      background: rgba(245, 158, 11, 0.14);
+      color: #ffffff;
+    }
+    .listen-mini-btn {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #7dd3fc;
+      border-radius: 10px;
+      padding: 0 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .listen-mini-btn:hover {
+      border-color: #38bdf8;
+      color: #e0f2fe;
+    }
+    .tier {
+      border-radius: 16px;
+      border: 2px solid #334155;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .tier.capstone { border-color: rgba(245, 158, 11, 0.45); }
+    .tier.pillars { border-color: rgba(14, 165, 233, 0.45); }
+    .tier.scrap { border-color: rgba(244, 63, 94, 0.4); }
+    .tier.can-place.capstone { border-color: #fbbf24; background: rgba(245, 158, 11, 0.1); cursor: pointer; }
+    .tier.can-place.pillars { border-color: #38bdf8; background: rgba(14, 165, 233, 0.1); cursor: pointer; }
+    .tier.can-place.scrap { border-color: #fb7185; background: rgba(244, 63, 94, 0.1); cursor: pointer; }
+    .tier-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .tier-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .tier.capstone .tier-tag { color: #fcd34d; }
+    .tier.pillars .tier-tag { color: #7dd3fc; }
+    .tier.scrap .tier-tag { color: #fda4af; }
+    .tier-title { font-size: 16px; font-weight: 700; margin: 2px 0 0; color: #fff; }
+    .place-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #020617;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .tier.capstone .place-pill { background: #fbbf24; }
+    .tier.pillars .place-pill { background: #38bdf8; }
+    .tier.scrap .place-pill { background: #fb7185; }
+    .empty-slot {
+      border: 1px dashed #334155;
+      background: rgba(2, 6, 23, 0.6);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .placed-card {
+      background: #020617;
+      border: 1px solid #475569;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .placed-card.locked-card { cursor: default; }
+    .placed-card.right { border-color: #10b981; background: rgba(16, 185, 129, 0.1); }
+    .placed-top { display: flex; justify-content: space-between; gap: 10px; }
+    .remove-link { font-size: 11px; color: #94a3b8; text-decoration: underline; flex-shrink: 0; }
+    .feedback-note { font-size: 12px; margin-top: 6px; font-weight: 500; }
+    .feedback-note.right { color: #6ee7b7; }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .action-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-primary {
+      background: #6366f1;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-secondary {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-try-again {
+      margin-top: 12px;
+      background: #fbbf24;
+      color: #020617;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-try-again:hover {
+      background: #fcd34d;
+    }
+    @keyframes triumphPop {
+      0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
+      60% { transform: scale(1.015); box-shadow: 0 0 28px 4px rgba(52, 211, 153, 0.28); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+    .result-box {
+      margin-top: 16px;
+      border-radius: 16px;
+      padding: 18px;
+      border: 2px solid;
+    }
+    .result-box.fail {
+      border-color: rgba(251, 191, 36, 0.6);
+      background: rgba(69, 26, 3, 0.35);
+      color: #fef3c7;
+    }
+    .diagnostic-list {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      font-size: 13px;
+      color: #fde68a;
+    }
+    .diagnostic-list li {
+      margin-bottom: 6px;
+    }
+    .result-box.locked-out {
+      border-color: rgba(244, 63, 94, 0.8);
+      background: rgba(69, 10, 10, 0.5);
+      color: #ffe4e6;
+    }
+    .result-box.pass {
+      border-color: #34d399;
+      background: linear-gradient(145deg, rgba(6, 78, 59, 0.45), rgba(15, 23, 42, 0.95));
+      color: #ecfdf5;
+      animation: triumphPop 0.55s ease-out;
+    }
+    .triumph-tag {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fde68a;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .summary-quote {
+      margin-top: 12px;
+      background: rgba(2, 6, 23, 0.85);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 14px;
+      color: #f8fafc;
+    }
+    .btn-next {
+      margin-top: 14px;
+      background: #10b981;
+      color: #020617;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn-next-locked {
+      margin-top: 14px;
+      background: #f43f5e;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .print-sheet { display: none; }
+    @media print {
+      body { background: #fff !important; color: #0f172a !important; }
+      .topbar, #app { display: none !important; }
+      .print-sheet {
+        display: block !important;
+        max-width: 780px;
+        margin: 40px auto;
+        padding: 36px;
+        border: 3px solid #1e293b;
+        border-radius: 16px;
+        text-align: center;
+      }
+      .print-sheet h1 { font-size: 28px; margin: 8px 0; color: #0f172a; }
+      .print-sheet .student-name {
+        font-size: 24px;
+        font-weight: 800;
+        border-bottom: 2px solid #334155;
+        display: inline-block;
+        padding: 4px 24px;
+        margin: 14px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <strong style="color:#a5b4fc;">Mr. Schwager Presents - The Evidence Period</strong>
+      <span style="color:#94a3b8;">Nonfiction Central Idea &amp; Objective Summary Lab</span>
+    </div>
+  </div>
+  <div id="app" class="container"></div>
+  <div id="printSheet" class="print-sheet"></div>
 
+  <script>
+    const MAX_ATTEMPTS_PER_PASSAGE = 3;
+
+    const PYRAMID_CASES = [
+      {
+        id: 'found-1',
+        strand: 'Informational Text',
+        standard: 'Central Idea & Objective Summary',
+        title: 'How Sea Otters Keep Kelp Forests Healthy',
+        passage: [
+          'Along the rocky coast of the Pacific Ocean, giant underwater kelp forests give food and shelter to hundreds of sea animals. Sea otters spend most of their lives floating in these kelp beds, diving to the ocean floor to hunt for food. One of their favorite snacks is the spiky purple sea urchin.',
+          'Without sea otters, sea urchins multiply fast and eat through the bottom stems of giant kelp plants. When too many urchins chew the kelp, the tall underwater forest disappears and turns into empty rock. By eating sea urchins every day, sea otters keep urchin numbers low so the kelp can keep growing.',
+          'Healthy kelp forests also help the shoreline and the air. Thick kelp slows down big ocean waves before they crash into the beach, and growing kelp takes in carbon gas from the water. Protecting sea otters helps keep the whole ocean neighborhood in balance.',
+        ],
+        strips: [
+          {
+            id: 'f1-cap',
+            text: 'By eating sea urchins, sea otters protect giant kelp forests so ocean animals and coastlines stay healthy.',
+            correctZone: 'capstone',
+            feedback: 'Captures the main idea across all three paragraphs.',
+          },
+          {
+            id: 'f1-p1',
+            text: 'Sea otters live in coastal kelp forests and dive down to hunt sea urchins.',
+            correctZone: 'pillars',
+            feedback: 'Key supporting point from Paragraph 1.',
+          },
+          {
+            id: 'f1-p2',
+            text: 'Eating sea urchins stops them from destroying the kelp and keeps the forest growing.',
+            correctZone: 'pillars',
+            feedback: 'Key supporting point from Paragraph 2.',
+          },
+          {
+            id: 'f1-p3',
+            text: 'Healthy kelp forests protect beaches from big waves and clean carbon from ocean water.',
+            correctZone: 'pillars',
+            feedback: 'Key supporting point from Paragraph 3.',
+          },
+          {
+            id: 'f1-s1',
+            text: 'Sea otters are the cutest animals in the entire ocean.',
+            correctZone: 'scrap',
+            reasonTag: 'Personal Opinion',
+            feedback: 'Scrap! "Cutest" is a personal opinion, not a fact from the passage.',
+          },
+          {
+            id: 'f1-s2',
+            text: 'Purple sea urchins have sharp spikes on their shells.',
+            correctZone: 'scrap',
+            reasonTag: 'Minor Detail',
+            feedback: 'Scrap! A small detail about urchins, not one of the three main summary points.',
+          },
+          {
+            id: 'f1-s3',
+            text: 'Everyone should visit an aquarium this weekend to see a sea otter.',
+            correctZone: 'scrap',
+            reasonTag: 'Outside Advice / "Should"',
+            feedback: 'Scrap! An objective summary never tells the reader what they "should" do.',
+          },
+          {
+            id: 'f1-s4',
+            text: 'Sharks and whales also swim in the Pacific Ocean.',
+            correctZone: 'scrap',
+            reasonTag: 'Outside Fact',
+            feedback: 'Scrap! True fact, but sharks and whales are never mentioned in this passage.',
+          },
+        ],
+      },
+      {
+        id: 'found-2',
+        strand: 'Informational Text',
+        standard: 'Central Idea & Objective Summary',
+        title: 'Why Honeybees Dance to Share Directions',
+        passage: [
+          'Honeybees live together in busy hives where thousands of workers share jobs to keep the colony fed. When a scout bee finds a patch of flowers full of sweet nectar, she flies straight back to the hive to tell the other bees where to go.',
+          'Because bees cannot talk with words, the scout bee shares directions by doing a special figure-eight movement called the waggle dance. The angle of her dance shows which way to fly toward the sun, and the length of her waggle tells how far away the flowers are.',
+          'After watching the dance, other worker bees fly right to the same flower patch and bring back nectar to make honey. This clever dance saves the hive time and energy so the bees never waste trips searching empty fields.',
+        ],
+        strips: [
+          {
+            id: 'f2-cap',
+            text: 'Honeybees use a special waggle dance to show other workers the exact direction and distance to food.',
+            correctZone: 'capstone',
+            feedback: 'Captures the main idea across all three paragraphs.',
+          },
+          {
+            id: 'f2-p1',
+            text: 'Scout bees search for flowers with nectar and return to the hive to share what they find.',
+            correctZone: 'pillars',
+            feedback: 'Key supporting point from Paragraph 1.',
+          },
+          {
+            id: 'f2-p2',
+            text: 'The angle and length of the waggle dance tell other bees which way to fly and how far to go.',
+            correctZone: 'pillars',
+            feedback: 'Key supporting point from Paragraph 2.',
+          },
+          {
+            id: 'f2-p3',
+            text: 'Following the dance helps worker bees find flowers quickly without wasting energy.',
+            correctZone: 'pillars',
+            feedback: 'Key supporting point from Paragraph 3.',
+          },
+          {
+            id: 'f2-s1',
+            text: 'Honey tastes delicious on warm toast for breakfast.',
+            correctZone: 'scrap',
+            reasonTag: 'Personal Opinion',
+            feedback: 'Scrap! Personal opinion about eating honey—not in the passage.',
+          },
+          {
+            id: 'f2-s2',
+            text: 'The dance moves in the shape of a figure eight.',
+            correctZone: 'scrap',
+            reasonTag: 'Minor Detail',
+            feedback: 'Scrap! One small detail about the shape rather than what the dance accomplishes.',
+          },
+          {
+            id: 'f2-s3',
+            text: 'Kids should never swat at bees when playing outside.',
+            correctZone: 'scrap',
+            reasonTag: 'Outside Advice / "Should"',
+            feedback: 'Scrap! Gives outside advice instead of summarizing the passage.',
+          },
+          {
+            id: 'f2-s4',
+            text: 'Bumblebees and wasps also have wings and stripes.',
+            correctZone: 'scrap',
+            reasonTag: 'Outside Fact',
+            feedback: 'Scrap! Bumblebees and wasps are not discussed in this passage.',
+          },
+        ],
+      },
+      {
+        id: 'found-3',
+        strand: 'Informational Text',
+        standard: 'Central Idea & Objective Summary',
+        title: 'How School Gardens Help Students Learn and Eat Healthy',
+        passage: [
+          'More elementary and middle schools are turning empty corners of their playgrounds into sunny vegetable gardens. Students help plant seeds, pull weeds, and water rows of tomatoes, carrots, and leafy greens throughout the school year.',
+          'Working in the garden turns science and math lessons into real-life practice. Students measure how fast plants grow, test soil moisture, and observe how worms and ladybugs help crops stay healthy without bug spray.',
+          'Best of all, students get to harvest and taste the fresh food they grew themselves. Teachers notice that kids who help grow vegetables are much more excited to eat healthy foods in the cafeteria and at home.',
+        ],
+        strips: [
+          {
+            id: 'f3-cap',
+            text: 'School gardens give students hands-on science and math practice while encouraging them to eat fresh, healthy vegetables.',
+            correctZone: 'capstone',
+            feedback: 'Captures the main idea across all three paragraphs.',
+          },
+          {
+            id: 'f3-p1',
+            text: 'Students at many schools plant and care for vegetable gardens right on school grounds.',
+            correctZone: 'pillars',
+            feedback: 'Key supporting point from Paragraph 1.',
+          },
+          {
+            id: 'f3-p2',
+            text: 'Caring for plants lets students practice math and science skills like measuring growth and studying insects.',
+            correctZone: 'pillars',
+            feedback: 'Key supporting point from Paragraph 2.',
+          },
+          {
+            id: 'f3-p3',
+            text: 'Growing their own crops makes students more eager to try and enjoy healthy vegetables.',
+            correctZone: 'pillars',
+            feedback: 'Key supporting point from Paragraph 3.',
+          },
+          {
+            id: 'f3-s1',
+            text: 'Carrots are way yummier than green beans or spinach.',
+            correctZone: 'scrap',
+            reasonTag: 'Personal Opinion',
+            feedback: 'Scrap! Personal food preference ("way yummier") does not belong in a summary.',
+          },
+          {
+            id: 'f3-s2',
+            text: 'Ladybugs and worms live in the garden soil.',
+            correctZone: 'scrap',
+            reasonTag: 'Minor Detail',
+            feedback: 'Scrap! A small example from Paragraph 2, not a main summary pillar.',
+          },
+          {
+            id: 'f3-s3',
+            text: 'Every school in America should cancel recess to work in a garden.',
+            correctZone: 'scrap',
+            reasonTag: 'Outside Claim / "Should"',
+            feedback: 'Scrap! An extreme opinion that is not stated in the passage.',
+          },
+          {
+            id: 'f3-s4',
+            text: 'Apple trees take several years to grow tall enough to drop fruit.',
+            correctZone: 'scrap',
+            reasonTag: 'Outside Fact',
+            feedback: 'Scrap! Apple trees are never mentioned in the passage.',
+          },
+        ],
+      },
+      {
+        id: 'found-4',
+        strand: 'Informational Text',
+        standard: 'Central Idea & Objective Summary',
+        title: 'How Sled Dogs Deliver Supplies in Snowy Alaska',
+        passage: [
+          'In parts of Alaska where winter snow covers the ground for months, cars and trucks cannot drive on icy, unplowed trails. For hundreds of years, teams of strong sled dogs have helped people travel and carry supplies across the frozen wilderness.',
+          'Alaskan huskies are built for cold weather. Their thick double coats trap body heat, and tough pads on their paws protect their feet from sharp ice. Working together in a harness, a team of dogs can pull a heavy sled for miles through deep snow.',
+          'Even today, mushers and their dog teams still deliver mail, food, and medicine to remote villages during big winter storms when airplanes cannot safely land.',
+        ],
+        strips: [
+          {
+            id: 'f4-cap',
+            text: 'Strong, cold-weather sled dogs pull supplies and help people travel across snowy Alaskan trails where vehicles cannot go.',
+            correctZone: 'capstone',
+            feedback: 'Captures the main idea across all three paragraphs.',
+          },
+          {
+            id: 'f4-p1',
+            text: 'Teams of sled dogs have long carried people and goods across icy trails when winter snow blocks roads.',
+            correctZone: 'pillars',
+            feedback: 'Key supporting point from Paragraph 1.',
+          },
+          {
+            id: 'f4-p2',
+            text: 'Thick fur coats and tough paw pads help sled dogs stay warm and pull heavy loads in freezing weather.',
+            correctZone: 'pillars',
+            feedback: 'Key supporting point from Paragraph 2.',
+          },
+          {
+            id: 'f4-p3',
+            text: 'Dog teams still bring food, mail, and medicine to distant towns when storms ground airplanes.',
+            correctZone: 'pillars',
+            feedback: 'Key supporting point from Paragraph 3.',
+          },
+          {
+            id: 'f4-s1',
+            text: 'Huskies are the prettiest dogs you can adopt as a house pet.',
+            correctZone: 'scrap',
+            reasonTag: 'Personal Opinion',
+            feedback: 'Scrap! Personal opinion ("prettiest dogs") rather than facts from the text.',
+          },
+          {
+            id: 'f4-s2',
+            text: 'Sled dogs wear harnesses when they pull a sled.',
+            correctZone: 'scrap',
+            reasonTag: 'Minor Detail',
+            feedback: 'Scrap! A minor detail from Paragraph 2, too small for the main summary.',
+          },
+          {
+            id: 'f4-s3',
+            text: 'Alaska is the largest state in the United States by land area.',
+            correctZone: 'scrap',
+            reasonTag: 'Outside Fact',
+            feedback: 'Scrap! True geography fact, but it is not in this passage.',
+          },
+          {
+            id: 'f4-s4',
+            text: 'Everyone should learn how to drive a dog sled this winter.',
+            correctZone: 'scrap',
+            reasonTag: 'Outside Advice / "Should"',
+            feedback: 'Scrap! Tells the reader what they "should" do instead of summarizing the text.',
+          },
+        ],
+      },
+      {
+        id: 'found-5',
+        strand: 'Informational Text',
+        standard: 'Central Idea & Objective Summary',
+        title: 'How Braille Helps Blind Readers Enjoy Books',
+        passage: [
+          'Before the 1800s, people who were blind had very few books they could read on their own. Early raised-letter books were huge, heavy, and slow to read with fingertips. A young French student named Louis Braille decided to invent a much faster reading system.',
+          'Using an alphabet made of tiny raised dots arranged in small rectangles, Louis Braille created a code that fingers could feel with a single light touch. Each pattern of dots stands for a letter, number, or musical note.',
+          'Today, Braille dots appear on library books, elevator buttons, and classroom signs around the world. Thanks to this raised-dot system, blind readers can study, work, and enjoy stories independently.',
+        ],
+        strips: [
+          {
+            id: 'f5-cap',
+            text: 'Louis Braille invented a system of raised dots that lets blind people read books and signs easily with their fingertips.',
+            correctZone: 'capstone',
+            feedback: 'Captures the main idea across all three paragraphs.',
+          },
+          {
+            id: 'f5-p1',
+            text: 'Old raised-letter books were hard to use, so Louis Braille set out to design a better way to read by touch.',
+            correctZone: 'pillars',
+            feedback: 'Key supporting point from Paragraph 1.',
+          },
+          {
+            id: 'f5-p2',
+            text: 'His code uses patterns of small raised dots to stand for letters, numbers, and music notes.',
+            correctZone: 'pillars',
+            feedback: 'Key supporting point from Paragraph 2.',
+          },
+          {
+            id: 'f5-p3',
+            text: 'Braille is now used on books, signs, and buttons worldwide so blind readers can read on their own.',
+            correctZone: 'pillars',
+            feedback: 'Key supporting point from Paragraph 3.',
+          },
+          {
+            id: 'f5-s1',
+            text: 'Reading with your fingers sounds way harder than reading with your eyes.',
+            correctZone: 'scrap',
+            reasonTag: 'Personal Opinion',
+            feedback: 'Scrap! Personal reaction ("sounds way harder")—not an objective summary fact.',
+          },
+          {
+            id: 'f5-s2',
+            text: 'Braille dots are placed inside small rectangles.',
+            correctZone: 'scrap',
+            reasonTag: 'Minor Detail',
+            feedback: 'Scrap! One small detail about dot layout rather than a main pillar.',
+          },
+          {
+            id: 'f5-s3',
+            text: 'Paris is the capital city of France.',
+            correctZone: 'scrap',
+            reasonTag: 'Outside Fact',
+            feedback: 'Scrap! Paris is never mentioned in this passage.',
+          },
+          {
+            id: 'f5-s4',
+            text: 'Every kid should memorize the whole Braille alphabet tonight.',
+            correctZone: 'scrap',
+            reasonTag: 'Outside Advice / "Should"',
+            feedback: 'Scrap! Objective summaries never tell readers what they "should" do.',
+          },
+        ],
+      },
+    ];
+
+    function shuffleStrips(strips) {
+      const copy = [...strips];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    const state = {
+      caseIndex: 0,
+      selectedStripId: null,
+      placements: {},
+      inspectionResult: null,
+      awaitingRetryReset: false,
+      attemptsByCase: {},
+      completedCases: new Set(),
+      failedCases: new Set(),
+      orderedStripsByCase: {},
+      showGuide: false,
+      showHowToPlay: false,
+      learnerName: '',
+    };
+
+    function getAttemptsUsed(caseId) {
+      return state.attemptsByCase[caseId] || 0;
+    }
+
+    function isCaseLocked(caseId) {
+      return (
+        state.completedCases.has(caseId) ||
+        state.failedCases.has(caseId) ||
+        getAttemptsUsed(caseId) >= MAX_ATTEMPTS_PER_PASSAGE
+      );
+    }
+
+    function findNextPlayableCase(fromIndex) {
+      for (let offset = 1; offset <= PYRAMID_CASES.length; offset++) {
+        const candidateIdx = (fromIndex + offset) % PYRAMID_CASES.length;
+        if (!isCaseLocked(PYRAMID_CASES[candidateIdx].id)) {
+          return candidateIdx;
+        }
+      }
+      return null;
+    }
+
+    function buildDiagnostics(c, placements) {
+      const hints = [];
+
+      const placedCap = c.strips.find(s => placements[s.id] === 'capstone');
+      if (placedCap) {
+        if (placedCap.correctZone === 'capstone') {
+          hints.push('Central Idea: Your Central Idea captures the main message of the whole passage.');
+        } else if (placedCap.correctZone === 'pillars') {
+          hints.push('Central Idea: Check your Central Idea—that sentence is one Supporting Detail rather than what the whole passage is mostly about.');
+        } else {
+          hints.push('Central Idea: Check your Central Idea—that sentence is an opinion, outside fact, or small detail rather than the Central Idea.');
+        }
+      }
+
+      const placedPillars = c.strips.filter(s => placements[s.id] === 'pillars');
+      const capInPillars = placedPillars.filter(s => s.correctZone === 'capstone').length;
+      const scrapInPillars = placedPillars.filter(s => s.correctZone === 'scrap').length;
+      const rightPillars = placedPillars.filter(s => s.correctZone === 'pillars').length;
+
+      if (rightPillars === 3) {
+        hints.push('Supporting Details: All 3 of your Supporting Details directly back up the Central Idea.');
+      } else {
+        const parts = [];
+        if (capInPillars > 0) {
+          parts.push('1 sentence in Supporting Details is big enough to be the Central Idea');
+        }
+        if (scrapInPillars > 0) {
+          parts.push(`${scrapInPillars} sentence${scrapInPillars === 1 ? ' is' : 's are'} small trivia, an outside fact, or an opinion that belongs in the Scrap Bin`);
+        }
+        hints.push(`Supporting Details: You have ${rightPillars} of 3 major Supporting Details in place (${parts.join('; ')}).`);
+      }
+
+      const placedScrap = c.strips.filter(s => placements[s.id] === 'scrap');
+      const coreInScrap = placedScrap.filter(s => s.correctZone === 'capstone' || s.correctZone === 'pillars').length;
+      if (coreInScrap > 0) {
+        hints.push(`Scrap Bin: Check the Scrap Bin—${coreInScrap} important sentence${coreInScrap === 1 ? ' (Central Idea or Supporting Detail) was' : 's (Central Idea or Supporting Details) were'} left out of your summary.`);
+      } else {
+        hints.push('Scrap Bin: Nice job—every sentence in your Scrap Bin is an opinion, outside fact, or small detail.');
+      }
+
+      return hints;
+    }
+
+    function playTriumphFanfare() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      try {
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = freq;
+
+          const startTime = ctx.currentTime + idx * 0.09;
+          const duration = idx === notes.length - 1 ? 0.36 : 0.14;
+          gain.gain.setValueAtTime(0.001, startTime);
+          gain.gain.exponentialRampToValueAtTime(0.14, startTime + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(startTime);
+          osc.stop(startTime + duration + 0.02);
+        });
+        setTimeout(() => ctx.close().catch(() => {}), 1000);
+      } catch (_) {}
+    }
+
+    function playGentleNudge() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      try {
+        const ctx = new AudioCtx();
+        const notes = [196.0, 164.81];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+
+          const startTime = ctx.currentTime + idx * 0.12;
+          const duration = 0.15;
+          gain.gain.setValueAtTime(0.001, startTime);
+          gain.gain.exponentialRampToValueAtTime(0.09, startTime + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(startTime);
+          osc.stop(startTime + duration + 0.02);
+        });
+        setTimeout(() => ctx.close().catch(() => {}), 800);
+      } catch (_) {}
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        alert('Text-to-speech is not supported in this browser.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.94;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    window.readCurrentPassage = () => {
+      const c = PYRAMID_CASES[state.caseIndex];
+      speakText(`${c.title}. ${c.passage.join(' ')}`);
+    };
+
+    window.stopReading = () => {
+      stopSpeech();
+    };
+
+    window.speakStripById = (id) => {
+      const c = PYRAMID_CASES[state.caseIndex];
+      const strip = c.strips.find(s => s.id === id);
+      if (strip) speakText(strip.text);
+    };
+
+    function getOrderedStrips(c) {
+      if (!state.orderedStripsByCase[c.id]) {
+        state.orderedStripsByCase[c.id] = shuffleStrips(c.strips);
+      }
+      return state.orderedStripsByCase[c.id];
+    }
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderPrintSheet() {
+      const displayName = state.learnerName.trim() || 'Student / Team';
+      const todayStr = new Date().toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      });
+      document.getElementById('printSheet').innerHTML = `
+        <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#475569;">
+          Mr. Schwager Presents - The Evidence Period
+        </p>
+        <h1>Certificate of Objective Summary Mastery</h1>
+        <p style="color:#475569;font-size:14px;">This certifies that</p>
+        <div class="student-name">${esc(displayName)}</div>
+        <p style="font-size:15px;color:#1e293b;margin-top:12px;">
+          mastered all <strong>${state.completedCases.size} of ${PYRAMID_CASES.length}</strong> nonfiction passages
+          within three blueprint checks per passage by identifying central ideas and supporting details while filtering out opinions, outside knowledge, and minor trivia.
+        </p>
+        <p style="font-size:12px;color:#64748b;margin-top:24px;">Completed: ${esc(todayStr)}</p>
+      `;
+    }
+
+    function renderHowToPlayScreen() {
+      return `
+        <section class="howto-screen">
+          <div class="howto-header">
+            <div>
+              <div class="badges">
+                <span class="badge-indigo">How to Play</span>
+                <span class="badge-std">3 Tries Per Passage · Mastery Certificate</span>
+              </div>
+              <h1 style="margin:0;font-size:24px;color:#fff;">How to Build an Objective Summary Blueprint</h1>
+            </div>
+            <button type="button" class="btn-primary" onclick="toggleHowToPlay()">← Back to Game</button>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-num">Step 1 · Read &amp; Listen</span>
+              <h3>Read All 3 Paragraphs</h3>
+              <p>Read the nonfiction passage carefully—or click <strong>🔊 Read Passage Aloud</strong> to hear it. Look for the main idea of the whole passage and the 3 key facts that support it.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">Step 2 · Sort the 8 Strips</span>
+              <h3>Select a Strip, Then Click a Tier</h3>
+              <p>Click any sentence strip (or click its <strong>🔊</strong> button to hear it), then click a tier on the right to place it. Before inspecting, click a placed strip to move it back if you change your mind.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">Step 3 · Central Idea vs. Details</span>
+              <h3>1 Central Idea · 3 Supporting Details · 4 Scrap</h3>
+              <p><strong>Central Idea (1):</strong> What the whole passage is mostly about.<br/>
+              <strong>Supporting Details (3):</strong> Major facts that support the Central Idea.<br/>
+              <strong>Scrap Bin (4):</strong> Opinions, "should" statements, outside facts, or minor trivia.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">Step 4 · Review Diagnostics &amp; Try Again</span>
+              <h3>3 Checks Max Per Passage</h3>
+              <p>Click <strong>Inspect Blueprint</strong> to get feedback on your <strong>Central Idea</strong> and <strong>Supporting Details</strong>. Review your board carefully, then click <strong>Try Again</strong> to reset and re-sort. After 3 unsuccessful checks, the passage locks.</p>
+            </div>
+          </div>
+
+          <div class="rules-callout">
+            <h3>Earning the Certificate</h3>
+            <ul>
+              <li>To earn the <strong>Certificate of Objective Summary Mastery</strong>, you must solve and lock in <strong>all ${PYRAMID_CASES.length} passages</strong> during the game.</li>
+              <li>If a passage locks after 3 unsuccessful checks, you cannot retry that passage in the current game—so review the diagnostic feedback carefully before clicking <strong>Try Again</strong>!</li>
+            </ul>
+          </div>
+
+          <div style="text-align:right;">
+            <button type="button" class="btn-primary" onclick="toggleHowToPlay()">← Back to Passage</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function render() {
+      if (state.showHowToPlay) {
+        document.getElementById('app').innerHTML = renderHowToPlayScreen();
+        return;
+      }
+
+      const c = PYRAMID_CASES[state.caseIndex];
+      const strips = getOrderedStrips(c);
+      const unassigned = strips.filter(s => !state.placements[s.id]);
+      const capstone = strips.filter(s => state.placements[s.id] === 'capstone');
+      const pillars = strips.filter(s => state.placements[s.id] === 'pillars');
+      const scrap = strips.filter(s => state.placements[s.id] === 'scrap');
+      const totalPlaced = Object.keys(state.placements).length;
+      const totalStrips = c.strips.length;
+      const allMastered = state.completedCases.size === PYRAMID_CASES.length;
+      const nextPlayableIdx = findNextPlayableCase(state.caseIndex);
+
+      const attemptsUsed = getAttemptsUsed(c.id);
+      const attemptsLeft = Math.max(0, MAX_ATTEMPTS_PER_PASSAGE - attemptsUsed);
+      const isPassed = state.completedCases.has(c.id) || Boolean(state.inspectionResult?.passed);
+      const isLockedOut = !isPassed && (state.failedCases.has(c.id) || attemptsUsed >= MAX_ATTEMPTS_PER_PASSAGE);
+      const isReviewingFailedCheck = !isPassed && !isLockedOut && state.awaitingRetryReset;
+      const canInteract = !isPassed && !isLockedOut && !isReviewingFailedCheck;
+
+      const capText = c.strips.find(s => s.correctZone === 'capstone')?.text || '';
+      const pillarTexts = c.strips.filter(s => s.correctZone === 'pillars').map(s => s.text);
+      const stitchedSummary = isPassed ? [capText, ...pillarTexts].join(' ') : '';
+      const wordCount = stitchedSummary ? stitchedSummary.trim().split(/\s+/).length : 0;
+
+      const renderPlacedList = (list, zone) => {
+        if (!list.length) {
+          const msg = zone === 'capstone'
+            ? 'Select the single sentence that captures the Central Idea of the entire passage.'
+            : zone === 'pillars'
+            ? 'Place the 3 major Supporting Details (one per paragraph) that support the Central Idea.'
+            : 'Send any sentence with personal opinion, outside facts, or minor trivia here.';
+          return `<div class="empty-slot">${esc(msg)}</div>`;
+        }
+        return list.map(strip => {
+          const isRight = Boolean(state.inspectionResult?.passed);
+          const cls = [
+            'placed-card',
+            isRight ? 'right' : '',
+            !canInteract ? 'locked-card' : '',
+          ].filter(Boolean).join(' ');
+          let noteHtml = '';
+          if (state.inspectionResult?.passed) {
+            const noteText = zone === 'scrap' ? `${strip.reasonTag}: ${strip.feedback}` : strip.feedback;
+            noteHtml = `<div class="feedback-note right">${esc(noteText)}</div>`;
+          }
+          return `
+            <div class="${cls}" onclick="event.stopPropagation(); removeStrip('${esc(strip.id)}')">
+              <div class="placed-top">
+                <span>${esc(strip.text)}</span>
+                ${canInteract ? `<span class="remove-link">Remove</span>` : ''}
+              </div>
+              ${noteHtml}
+            </div>
+          `;
+        }).join('');
+      };
+
+      document.getElementById('app').innerHTML = `
+        <header class="card">
+          <div class="header-row">
+            <div>
+              <div class="badges">
+                <span class="badge-indigo">The Evidence Period</span>
+                <span class="badge-std">${esc(c.standard)}</span>
+              </div>
+              <h1 style="margin:0;font-size:22px;color:#fff;">Objective Summary Architect</h1>
+              <p style="margin:6px 0 0;font-size:14px;color:#94a3b8;">
+                Read the nonfiction passage carefully. Place <strong style="color:#fcd34d;">1 Central Idea</strong> on top,
+                <strong style="color:#7dd3fc;">3 Supporting Details</strong> in the pillars, and send
+                <strong style="color:#fda4af;">opinions, outside facts, or minor trivia</strong> to the Scrap Bin.
+                You have <strong style="color:#e2e8f0;">${MAX_ATTEMPTS_PER_PASSAGE} tries</strong> per passage—missing all 3 locks the passage for this game.
+              </p>
+            </div>
+            <div class="header-actions">
+              <input
+                type="text"
+                class="name-input"
+                placeholder="Student / Team Name"
+                value="${esc(state.learnerName)}"
+                oninput="updateLearnerName(this.value)"
+              />
+              <button type="button" class="howto-btn" onclick="toggleHowToPlay()">
+                How to Play
+              </button>
+              <button type="button" class="guide-toggle-btn" onclick="toggleGuide()">
+                ${state.showGuide ? 'Hide' : 'Show'} Summary Guide (✅ vs ❌)
+              </button>
+              <div class="mastered-box">
+                <p class="mastered-label">Passages Mastered</p>
+                <p class="mastered-val">${state.completedCases.size} / ${PYRAMID_CASES.length}</p>
+              </div>
+            </div>
+          </div>
+
+          ${state.showGuide ? `
+            <div class="rubric-drawer">
+              <div class="rubric-grid">
+                <div class="rubric-col include">
+                  <h4>✅ Include in an Objective Summary</h4>
+                  <ul>
+                    <li><strong>Central Idea:</strong> A clear sentence telling what the whole nonfiction passage is mostly about.</li>
+                    <li><strong>Supporting Details (3 key points):</strong> Major facts across the passage that directly back up the Central Idea.</li>
+                    <li><strong>Objective Language:</strong> Neutral, accurate facts from the text without personal feelings or bias.</li>
+                    <li><strong>Clear Order:</strong> Ideas arranged clearly to show how the Central Idea builds across the text.</li>
+                  </ul>
+                </div>
+                <div class="rubric-col exclude">
+                  <h4>❌ Leave Out of an Objective Summary</h4>
+                  <ul>
+                    <li><strong>Personal Opinions &amp; Judgments:</strong> Words like "cutest," "yummier," "should," or personal reactions—summaries stay neutral.</li>
+                    <li><strong>Minor Details &amp; Side Trivia:</strong> Small facts or single examples that are too minor for the main point.</li>
+                    <li><strong>Outside Knowledge:</strong> Facts from outside the passage that are not stated in the text.</li>
+                    <li><strong>Unconnected Bits:</strong> Small details that do not explain the main Central Idea.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="tabs">
+            ${PYRAMID_CASES.map((item, idx) => {
+              const isMasteredTab = state.completedCases.has(item.id);
+              const isFailedTab = !isMasteredTab && (state.failedCases.has(item.id) || getAttemptsUsed(item.id) >= MAX_ATTEMPTS_PER_PASSAGE);
+              if (isMasteredTab) {
+                return `<button type="button" class="tab-btn locked-mastered" disabled title="Mastered and locked">✓ Mastered · ${idx + 1}. ${esc(item.title)}</button>`;
+              }
+              if (isFailedTab) {
+                return `<button type="button" class="tab-btn locked-failed" disabled title="Locked after 3 tries">✕ Locked · ${idx + 1}. ${esc(item.title)}</button>`;
+              }
+              const activeCls = idx === state.caseIndex ? 'active' : '';
+              return `<button type="button" class="tab-btn ${activeCls}" onclick="selectCase(${idx})">${idx + 1}. ${esc(item.title)}</button>`;
+            }).join('')}
+          </div>
+        </header>
+
+        ${allMastered ? `
+          <section class="cert-banner">
+            <div>
+              <strong style="color:#6ee7b7;font-size:15px;">All ${PYRAMID_CASES.length} Passages Mastered!</strong>
+              <p style="margin:4px 0 0;font-size:13px;color:#e2e8f0;">
+                Ready to print a completion certificate for <strong>${esc(state.learnerName.trim() || 'Student / Team')}</strong>.
+              </p>
+            </div>
+            <button type="button" class="btn-print" onclick="printCertificate()">Print Certificate</button>
+          </section>
+        ` : ''}
+
+        <div class="grid-main">
+          <div>
+            <section class="card">
+              <div style="display:flex;justify-content:space-between;border-bottom:1px solid #1e293b;padding-bottom:10px;font-size:12px;color:#94a3b8;">
+                <strong style="text-transform:uppercase;color:#818cf8;">${esc(c.strand)}</strong>
+                <span>Read all 3 paragraphs</span>
+              </div>
+              <h2 style="margin:12px 0 10px;font-size:18px;color:#fff;">${esc(c.title)}</h2>
+              <div class="tts-controls">
+                <button type="button" class="tts-btn" onclick="readCurrentPassage()">🔊 Read Passage Aloud</button>
+                <button type="button" class="tts-stop-btn" onclick="stopReading()">⏹ Stop Audio</button>
+              </div>
+              ${c.passage.map((p, i) => `<div class="para-box"><span class="para-num">¶${i + 1}</span>${esc(p)}</div>`).join('')}
+            </section>
+
+            <section class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <strong style="font-size:12px;text-transform:uppercase;color:#cbd5e1;">Sentence Strips (${unassigned.length} remaining)</strong>
+                <button type="button" class="btn-secondary" onclick="clearCurrentBoard()" ${!canInteract ? 'disabled' : ''}>Clear Board</button>
+              </div>
+              <p style="margin:4px 0 12px;font-size:12px;color:#94a3b8;">
+                Step 1: Click a strip below (or click 🔊 to hear it). Step 2: Click a blueprint tier on the right.
+              </p>
+              ${unassigned.length === 0
+                ? `<div class="empty-slot">${
+                    isLockedOut
+                      ? 'This passage is locked for this game.'
+                      : isReviewingFailedCheck
+                      ? 'Review the diagnostic feedback on the right, then click <strong>Try Again</strong> to reset and re-sort.'
+                      : `All ${totalStrips} strips placed! Click <strong>Inspect Blueprint</strong> to check your work.`
+                  }</div>`
+                : unassigned.map(s => `
+                    <div class="strip-row">
+                      <button type="button" class="strip-btn ${state.selectedStripId === s.id ? 'selected' : ''}" ${!canInteract ? 'disabled' : ''} onclick="toggleSelect('${esc(s.id)}')">${esc(s.text)}</button>
+                      <button type="button" class="listen-mini-btn" title="Listen to sentence" onclick="speakStripById('${esc(s.id)}')">🔊</button>
+                    </div>
+                  `).join('')
+              }
+            </section>
+          </div>
+
+          <div>
+            <section class="tier capstone ${state.selectedStripId && canInteract ? 'can-place' : ''}" onclick="assignZone('capstone')">
+              <div class="tier-head">
+                <div>
+                  <div class="tier-tag">Tier 1 · Capstone (${capstone.length} / 1 slot)</div>
+                  <h3 class="tier-title">Central Idea</h3>
+                </div>
+                ${state.selectedStripId && canInteract ? `<span class="place-pill">Place Here</span>` : ''}
+              </div>
+              ${renderPlacedList(capstone, 'capstone')}
+            </section>
+
+            <section class="tier pillars ${state.selectedStripId && pillars.length < 3 && canInteract ? 'can-place' : ''}" onclick="assignZone('pillars')">
+              <div class="tier-head">
+                <div>
+                  <div class="tier-tag">Tier 2 · Load-Bearing Pillars (${pillars.length} / 3 slots)</div>
+                  <h3 class="tier-title">Supporting Details (Backing Up the Central Idea)</h3>
+                </div>
+                ${state.selectedStripId && pillars.length < 3 && canInteract ? `<span class="place-pill">Add Pillar</span>` : ''}
+              </div>
+              ${renderPlacedList(pillars, 'pillars')}
+            </section>
+
+            <section class="tier scrap ${state.selectedStripId && canInteract ? 'can-place' : ''}" onclick="assignZone('scrap')">
+              <div class="tier-head">
+                <div>
+                  <div class="tier-tag">Tier 3 · Scrap Bin (${scrap.length} / 4 slots)</div>
+                  <h3 class="tier-title">Leave Out (Opinions, Outside Knowledge &amp; Minor Trivia)</h3>
+                </div>
+                ${state.selectedStripId && canInteract ? `<span class="place-pill">Send to Scrap</span>` : ''}
+              </div>
+              ${renderPlacedList(scrap, 'scrap')}
+            </section>
+
+            <div class="action-bar">
+              <span style="font-size:12px;color:#94a3b8;">
+                Placed <strong style="color:#fff;">${totalPlaced}</strong> of <strong style="color:#fff;">${totalStrips}</strong> strips ·
+                Tries left: <strong style="color:${isLockedOut ? '#fda4af' : '#e2e8f0'};">${attemptsLeft} / ${MAX_ATTEMPTS_PER_PASSAGE}</strong>
+              </span>
+              <div class="action-right">
+                <button type="button" class="btn-primary" onclick="inspectBlueprint()" ${totalPlaced < totalStrips || !canInteract ? 'disabled' : ''}>
+                  ${isLockedOut ? 'Passage Locked' : isReviewingFailedCheck ? 'Reviewing Feedback...' : 'Inspect Blueprint'}
+                </button>
+              </div>
+            </div>
+
+            ${isLockedOut ? `
+              <div class="result-box locked-out">
+                <strong>Passage Locked — All ${MAX_ATTEMPTS_PER_PASSAGE} Tries Used</strong>
+                <p style="margin:6px 0 0;font-size:13px;">
+                  You had <strong>${state.inspectionResult?.correctCount ?? 0} of ${totalStrips}</strong> strips in the right tier on your final try. Because this passage is locked for the current game, move on to another passage.
+                </p>
+                ${nextPlayableIdx !== null
+                  ? `<button type="button" class="btn-next-locked" onclick="selectCase(${nextPlayableIdx})">Move to Next Passage →</button>`
+                  : `<p style="margin:10px 0 0;font-size:13px;color:#fecdd3;">No unlocked passages remain in this game. Master all ${PYRAMID_CASES.length} passages to earn the certificate.</p>`
+                }
+              </div>
+            ` : (state.inspectionResult && !state.inspectionResult.passed ? `
+              <div class="result-box fail">
+                <strong>Blueprint Diagnostic — ${state.inspectionResult.correctCount} of ${totalStrips} strips in the right tier</strong>
+                <ul class="diagnostic-list">
+                  ${(state.inspectionResult.diagnostics || []).map(item => `<li>${esc(item)}</li>`).join('')}
+                </ul>
+                <p style="margin:10px 0 0;font-size:13px;color:#fde68a;">
+                  Review your placements above while you still have <strong>${attemptsLeft}</strong> tr${attemptsLeft === 1 ? 'y' : 'ies'} left, then click <strong>Try Again</strong> to reset the board and re-sort.
+                </p>
+                <button type="button" class="btn-try-again" onclick="resetForRetry()">Try Again (Reset Board)</button>
+              </div>
+            ` : '')}
+
+            ${state.inspectionResult?.passed ? `
+              <section class="result-box pass">
+                <span class="triumph-tag">★ Passage Blueprint Mastered &amp; Locked ★</span>
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;">
+                  <strong style="color:#6ee7b7;">Blueprint Approved — Objective Summary</strong>
+                  <span style="font-size:12px;background:rgba(16,185,129,0.2);padding:2px 10px;border-radius:999px;">${wordCount} words · 100% Objective</span>
+                </div>
+                <div class="summary-quote">${esc(stitchedSummary)}</div>
+                ${nextPlayableIdx !== null
+                  ? `<button type="button" class="btn-next" onclick="selectCase(${nextPlayableIdx})">Next Unlocked Passage →</button>`
+                  : ''
+                }
+              </section>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    window.updateLearnerName = (val) => {
+      state.learnerName = val;
+    };
+
+    window.printCertificate = () => {
+      stopSpeech();
+      renderPrintSheet();
+      window.print();
+    };
+
+    window.toggleGuide = () => {
+      state.showGuide = !state.showGuide;
+      render();
+    };
+
+    window.toggleHowToPlay = () => {
+      stopSpeech();
+      state.showHowToPlay = !state.showHowToPlay;
+      render();
+    };
+
+    window.toggleSelect = (id) => {
+      const c = PYRAMID_CASES[state.caseIndex];
+      if (isCaseLocked(c.id) || state.awaitingRetryReset) return;
+      state.selectedStripId = state.selectedStripId === id ? null : id;
+      render();
+    };
+
+    window.assignZone = (zone) => {
+      const c = PYRAMID_CASES[state.caseIndex];
+      if (!state.selectedStripId || isCaseLocked(c.id) || state.awaitingRetryReset) return;
+      const strips = getOrderedStrips(c);
+      const capList = strips.filter(s => state.placements[s.id] === 'capstone');
+      const pilList = strips.filter(s => state.placements[s.id] === 'pillars');
+      const stripId = state.selectedStripId;
+
+      if (zone === 'capstone' && capList.length >= 1) {
+        const replacedId = capList[0].id;
+        delete state.placements[replacedId];
+        state.placements[stripId] = 'capstone';
+      } else if (zone === 'pillars' && pilList.length >= 3) {
+        return;
+      } else {
+        state.placements[stripId] = zone;
+      }
+      state.selectedStripId = null;
+      render();
+    };
+
+    window.removeStrip = (id) => {
+      const c = PYRAMID_CASES[state.caseIndex];
+      if (isCaseLocked(c.id) || state.awaitingRetryReset) return;
+      delete state.placements[id];
+      render();
+    };
+
+    window.clearCurrentBoard = () => {
+      const c = PYRAMID_CASES[state.caseIndex];
+      if (isCaseLocked(c.id) || state.awaitingRetryReset) return;
+      state.placements = {};
+      state.selectedStripId = null;
+      render();
+    };
+
+    window.resetForRetry = () => {
+      const c = PYRAMID_CASES[state.caseIndex];
+      if (isCaseLocked(c.id)) return;
+      stopSpeech();
+      state.placements = {};
+      state.selectedStripId = null;
+      state.inspectionResult = null;
+      state.awaitingRetryReset = false;
+      render();
+    };
+
+    window.selectCase = (idx) => {
+      const target = PYRAMID_CASES[idx];
+      if (!target || isCaseLocked(target.id)) return;
+      stopSpeech();
+      state.caseIndex = idx;
+      state.placements = {};
+      state.selectedStripId = null;
+      state.inspectionResult = null;
+      state.awaitingRetryReset = false;
+      state.showHowToPlay = false;
+      render();
+    };
+
+    window.inspectBlueprint = () => {
+      const c = PYRAMID_CASES[state.caseIndex];
+      if (isCaseLocked(c.id) || state.awaitingRetryReset) return;
+
+      const nextAttempts = getAttemptsUsed(c.id) + 1;
+      state.attemptsByCase[c.id] = nextAttempts;
+
+      const incorrectIds = c.strips.filter(s => state.placements[s.id] !== s.correctZone).map(s => s.id);
+      const passed = incorrectIds.length === 0;
+      const diagnostics = passed ? [] : buildDiagnostics(c, state.placements);
+
+      state.inspectionResult = {
+        passed,
+        correctCount: c.strips.length - incorrectIds.length,
+        diagnostics,
+      };
+      state.selectedStripId = null;
+
+      if (passed) {
+        state.completedCases.add(c.id);
+        state.failedCases.delete(c.id);
+        state.awaitingRetryReset = false;
+        playTriumphFanfare();
+      } else {
+        if (nextAttempts >= MAX_ATTEMPTS_PER_PASSAGE) {
+          state.failedCases.add(c.id);
+          state.awaitingRetryReset = false;
+        } else {
+          state.awaitingRetryReset = true;
+        }
+        playGentleNudge();
+      }
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>
